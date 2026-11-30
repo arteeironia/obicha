@@ -319,6 +319,9 @@ export async function getSiteConfig() {
   if (cached) return cached
   const rows = await sql`SELECT key, value FROM site_config WHERE key NOT IN ('homepage_content', 'reserva_reviews')`
   const data = Object.fromEntries(rows.map((r: any) => [r.key, r.value]))
+  if (data.loja_url && supplier(data.loja_url) === 'penca') {
+    data.loja_url = 'https://www.obicha.com.br/produtos'
+  }
   setCache('site_config', data)
   return data
 }
