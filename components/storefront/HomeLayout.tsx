@@ -66,7 +66,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <button className="clear-button" id="clear-filters" hidden>Limpar filtros ×</button>
 </div>
       <div className="product-grid" id="product-grid">
-<CatalogCards products={products}/>
+<CatalogCards products={products.slice(0,12)}/>
 </div>
 <div className="empty-state" id="empty-state" hidden>
 <span aria-hidden="true">✦</span>

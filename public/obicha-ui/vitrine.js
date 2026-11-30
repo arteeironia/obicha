@@ -173,6 +173,8 @@ window.mountObichaVitrine = function(data) {
   const restoredScroll=Number(query.get('scroll'));
   if(Number.isFinite(restoredScroll)&&restoredScroll>0){
     window.requestAnimationFrame(()=>window.scrollTo({top:restoredScroll,behavior:'instant'}));
+  }else if(window.location.hash==='#manifesto'){
+    window.requestAnimationFrame(()=>$('manifesto')?.scrollIntoView({behavior:'instant'}));
   }else if(collection){$('vitrine').scrollIntoView();}
   if(query.get('product')){openAnyProduct(query.get('product'));const requested=query.get('model');if(activeProduct?.variants.some(v=>v.type===requested)){activeType=requested;renderSelection();}}
   return () => {disposeCampaigns?.();controller.abort();$('image-dialog')?.close();mountedDialog?.close();document.body.classList.remove('dialog-open');};
