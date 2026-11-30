@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
         SELECT fp.*, json_agg(fv.* ORDER BY fv.variant_type ASC) as variants
         FROM feed_products fp
         LEFT JOIN feed_variants fv ON fv.feed_product_id = fp.id
-        WHERE fp.active = true AND fp.source = ${source}
+        WHERE fp.active = true AND fp.source = 'reserva' AND fp.source = ${source}
         ${search ? sql`AND fp.name ILIKE ${'%' + search + '%'}` : sql``}
         GROUP BY fp.id
         ORDER BY fp.name ASC
@@ -26,14 +26,14 @@ export async function GET(request: NextRequest) {
         SELECT fp.*, json_agg(fv.* ORDER BY fv.variant_type ASC) as variants
         FROM feed_products fp
         LEFT JOIN feed_variants fv ON fv.feed_product_id = fp.id
-        WHERE fp.active = true
+        WHERE fp.active = true AND fp.source = 'reserva'
         ${search ? sql`AND fp.name ILIKE ${'%' + search + '%'}` : sql``}
         GROUP BY fp.id
         ORDER BY fp.source ASC, fp.name ASC
         LIMIT ${limit} OFFSET ${offset}`
 
   const [{ count }] = await sql`
-    SELECT COUNT(*) FROM feed_products WHERE active = true
+    SELECT COUNT(*) FROM feed_products WHERE active = true AND source = 'reserva'
     ${source ? sql`AND source = ${source}` : sql``}
     ${search ? sql`AND name ILIKE ${'%' + search + '%'}` : sql``}`
 

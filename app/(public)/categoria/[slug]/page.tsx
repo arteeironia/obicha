@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const supplierLabel = (s: string | null) => {
   if (s === 'reserva-ink-dtg') return '✦ Reserva INK · DTG · Qualidade Reserva'
-  if (s === 'uma-penca-dtf') return '✦ Uma Penca · DTF · Qualidade Chico Rei'
   return null
 }
 
@@ -61,5 +60,6 @@ export default async function CategoriaPage({params}:{params:Promise<{slug:strin
  const target=CATEGORY_TO_VARIANT_TYPE[slug]||category.label;
  const all=buildCatalog(await getProductsWithCollections());
  const products=all.map(p=>({...p,variants:p.variants.filter(v=>v.type===target||modelFamily(v.type)===modelFamily(target))})).filter(p=>p.variants.length);
+ if(!products.length)notFound();
  return <main className="wrap content-page"><p className="eyebrow">PEÇAS Ô BICHA!</p><h1>{category.label}</h1><p>{products.length} estampas com modelos disponíveis.</p><div className="product-grid"><CatalogCards products={products}/></div><Link className="button navy" href="/#vitrine">Comparar todos os modelos</Link></main>
 }

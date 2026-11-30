@@ -21,7 +21,6 @@
       const u = new URL(link);
       if (u.protocol !== 'https:') return null;
       if (['lojareservaink.obicha.com.br', 'www.reserva.ink', 'reserva.ink'].includes(u.hostname)) return 'reserva';
-      if (['lojaumapenca.obicha.com.br', 'umapenca.com', 'www.umapenca.com'].includes(u.hostname)) return 'penca';
     } catch (_) {}
     return null;
   };
@@ -57,7 +56,6 @@
       const t = normalize(type);
       return t.includes('hoodie') ? 'Moletom com capuz. Confira composição, caimento e medidas na loja.' : t.includes('cropped') ? 'Moletom de comprimento curto. Confira composição e medidas na loja.' : 'Moletom sem capuz. Confira composição, caimento e medidas na loja.';
     }
-    if (store === 'penca' && key === 'cotton') return 'Camiseta tradicional da Uma Penca em 100% algodão. Escolha Regular ou Babylook e confira cores e medidas na loja.';
     if (store === 'reserva' && key === 'cotton') return 'Camiseta tradicional da Reserva Ink em malha de algodão. A cor cinza mescla contém poliéster. Confira corte, cores e medidas antes de comprar.';
     return MODEL_INFO[key]?.description || 'Confira os detalhes deste modelo na loja parceira.';
   };

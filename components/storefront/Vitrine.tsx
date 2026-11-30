@@ -1,7 +1,7 @@
 'use client'
 import {shareProduct} from '@/lib/share-product'
 import {useEffect,useRef,useState} from 'react'
-import type {Design} from '@/lib/storefront/catalog'
+import {supplier,type Design} from '@/lib/storefront/catalog'
 import type {ReservaReview} from '@/lib/reserva-reviews'
 import type {HomeContent} from '@/lib/storefront/content'
 import HomeLayout from './HomeLayout'
@@ -18,7 +18,7 @@ export default function Vitrine({products,content,posts,highlights,social,pins,c
  dispose=window.mountObichaVitrine({products,content,reviews});})().catch(()=>{if(!cancelled)setError('A vitrine não carregou. Recarregue a página para escolher seu modelo.');});
  return()=>{cancelled=true;dispose?.();};},[products,content,posts,config,reviews]);
  return <>{content.preview&&<div className="review-bar">PRÉVIA DO RASCUNHO · NADA FOI PUBLICADO</div>}{error&&<p role="alert" className="wrap">{error}</p>}<div ref={root}><HomeLayout products={products} content={content}/></div>
- <noscript><div className="wrap content-page"><h2>Escolha sua estampa</h2><p>Ative o JavaScript para comparar modelos e consultar medidas. Links diretos das opções:</p>{products.map(p=><details key={p.id}><summary>{p.name}</summary>{p.variants.map(v=><p key={v.link}><a href={v.link} rel="noopener noreferrer">{v.type} — {new URL(v.link).hostname.includes('reserva')?'Reserva Ink':'Uma Penca'}</a></p>)}</details>)}</div></noscript>
- {highlights.length>0&&<section className="wrap content-page legacy-highlights" aria-labelledby="legacy-highlights-title"><div className="legacy-section-heading"><p className="eyebrow">DESTAQUES DO ADMIN</p><h2 id="legacy-highlights-title">Mais coisas para vestir.</h2></div><div className="featured-grid">{highlights.filter(h=>(!h.expires_at||Date.parse(h.expires_at)>Date.now())&&h.title).map(h=>{const image=h.images?.[0]?.image_url;const original=cleanPrice(h.original_price);const promo=cleanPrice(h.promo_price);return <article key={h.id} className="legacy-highlight-card"><a href={safeLink(h.link)||'/#vitrine'}>{image&&<img src={image} alt={h.title} loading="lazy"/>}<div className="legacy-highlight-copy"><h3>{h.title}</h3>{(original||promo)&&<p className="legacy-highlight-price">{original&&promo&&<del>{original}</del>}<strong>{promo||original}</strong></p>}<span>Ver destaque <span aria-hidden="true">↗</span></span></div></a></article>})}</div></section>}</>
+ <noscript><div className="wrap content-page"><h2>Escolha sua estampa</h2><p>Ative o JavaScript para comparar modelos e consultar medidas. Links diretos das opções:</p>{products.map(p=><details key={p.id}><summary>{p.name}</summary>{p.variants.map(v=><p key={v.link}><a href={v.link} rel="noopener noreferrer">{v.type} — Reserva Ink</a></p>)}</details>)}</div></noscript>
+ {highlights.length>0&&<section className="wrap content-page legacy-highlights" aria-labelledby="legacy-highlights-title"><div className="legacy-section-heading"><p className="eyebrow">DESTAQUES DO ADMIN</p><h2 id="legacy-highlights-title">Mais coisas para vestir.</h2></div><div className="featured-grid">{highlights.filter(h=>(!h.expires_at||Date.parse(h.expires_at)>Date.now())&&h.title&&supplier(h.link)!=='penca').map(h=>{const image=h.images?.[0]?.image_url;const original=cleanPrice(h.original_price);const promo=cleanPrice(h.promo_price);return <article key={h.id} className="legacy-highlight-card"><a href={safeLink(h.link)||'/#vitrine'}>{image&&<img src={image} alt={h.title} loading="lazy"/>}<div className="legacy-highlight-copy"><h3>{h.title}</h3>{(original||promo)&&<p className="legacy-highlight-price">{original&&promo&&<del>{original}</del>}<strong>{promo||original}</strong></p>}<span>Ver destaque <span aria-hidden="true">↗</span></span></div></a></article>})}</div></section>}</>
 }
 

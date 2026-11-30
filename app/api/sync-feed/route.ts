@@ -8,6 +8,6 @@ export async function GET(request:NextRequest){
 export async function POST(request:NextRequest){
  if(!await isAdmin(request))return NextResponse.json({error:'Entre no admin.'},{status:401});
  if(!sameOrigin(request))return NextResponse.json({error:'Origem inválida.'},{status:403});
- try{const result=await refreshReservaCatalog(true);return NextResponse.json({ok:true,...result,reserva:result.updated,umapenca:0});}
+ try{const result=await refreshReservaCatalog(true);return NextResponse.json({ok:true,...result,reserva:result.updated});}
  catch(error){return NextResponse.json({error:error instanceof Error?error.message:'Falha ao sincronizar.'},{status:502})}
 }

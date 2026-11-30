@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Produtos — Camisetas LGBT, Gay e Queer | Ô bicha!',
-  description: 'Todas as estampas da Ô bicha! — camisetas, ecobags, canecas e mais, com orgulho, deboche e resistência. Moda LGBT feita no Brasil.',
+  description: 'Todas as estampas da Ô bicha! — camisetas e outras peças, com orgulho, deboche e resistência. Moda LGBT feita no Brasil.',
   alternates: { canonical: 'https://www.obicha.com.br/produtos' },
 }
 

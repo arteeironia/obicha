@@ -28,8 +28,9 @@ export function buildCatalog(source: SourceProduct[]): Design[] {
    const stored=variants(p.manual_variants);
    return stored.length ? stored.map(v=>v.link===p.link&&p.price?.trim()?{...v,price:p.price}:v) : p.link ? [{type:model(p.category),link:p.link,price:p.price||'',image:null}] : [];
   });
-  const valid=dedupe(options.filter(v=>v.active!==false && v.available!==false)).sort((a,b)=>Number(supplier(a.link)==='penca')-Number(supplier(b.link)==='penca'));
+  const valid=dedupe(options.filter(v=>v.active!==false && v.available!==false && supplier(v.link)==='reserva'));
   if(!valid.length)return [];
-  return [{id:p.id,aliases:group.map(p=>p.id),name:p.name,originalName:p.name,slug:p.slug||null,image:safeImage(p.image_url),referenceType:model(p.category),collections:[...new Set(group.flatMap(p=>[...(p.collections?.map(c=>c.name)||[]),...(p.collection_name?[p.collection_name]:[])]))],variants:valid.map(v=>({...v,image:v.image?safeImage(v.image):null}))}];
+  const reference = p.link && supplier(p.link)==='penca' ? valid[0] : null;
+  return [{id:p.id,aliases:group.map(p=>p.id),name:p.name,originalName:p.name,slug:p.slug||null,image:safeImage(reference ? reference.image : p.image_url),referenceType:reference?.type || model(p.category),collections:[...new Set(group.flatMap(p=>[...(p.collections?.map(c=>c.name)||[]),...(p.collection_name?[p.collection_name]:[])]))],variants:valid.map(v=>({...v,image:v.image?safeImage(v.image):null}))}];
  });
 }

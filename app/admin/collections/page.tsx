@@ -32,7 +32,7 @@ export default function AdminCollections() {
 
   function openAdd() {
     setEditCol(null)
-    setForm({ title: '', description: '', link: 'https://umapenca.com/obicha/', position: collections.length, active: true, image_url: '' })
+    setForm({ title: '', description: '', link: 'https://www.obicha.com.br/produtos', position: collections.length, active: true, image_url: '' })
     setImagePreview(null)
     setShowForm(true)
   }
@@ -171,7 +171,7 @@ export default function AdminCollections() {
               </div>
               <div>
                 <label className="block text-xs tracking-widest uppercase opacity-60 mb-2">Link *</label>
-                <input style={inputStyle} value={form.link} onChange={e => setForm(f => ({ ...f, link: e.target.value }))} placeholder="https://umapenca.com/obicha/..." />
+                <input style={inputStyle} value={form.link} onChange={e => setForm(f => ({ ...f, link: e.target.value }))} placeholder="https://www.obicha.com.br/produtos..." />
               </div>
               <div>
                 <label className="block text-xs tracking-widest uppercase opacity-60 mb-2">Posição (ordem de exibição)</label>

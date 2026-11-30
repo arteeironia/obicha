@@ -49,4 +49,4 @@ A Ô bicha! tem opções para cada um desses momentos.
 
 Compre com antecedência. As melhores camisetas esgotam antes da Parada. A próxima edição da Parada de São Paulo já está marcada para **30 de maio de 2027** — então você tem tempo de sobra para escolher a sua.
 
-**[Ver camisetas LGBT na loja →](https://umapenca.com/obicha/)**
+**[Ver camisetas LGBT na loja →](https://www.obicha.com.br/produtos)**

@@ -68,4 +68,4 @@ E parte de cada venda vai para grupos de apoio LGBTQ+ — porque orgulho real é
 
 A camiseta gay perfeita é aquela que faz você se sentir você mesmo. Não tem fórmula — tem identidade. E a Ô bicha! tem opções para cada versão sua.
 
-**[Escolher minha camiseta gay →](https://umapenca.com/obicha/)**
+**[Escolher minha camiseta gay →](https://www.obicha.com.br/produtos)**

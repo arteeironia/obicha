@@ -1,5 +1,5 @@
 import {ensureCatalog} from '@/lib/storefront/migrate-catalog'
-import {buildCatalog,supplier,type SourceProduct} from '@/lib/storefront/catalog'
+import {buildCatalog,type SourceProduct} from '@/lib/storefront/catalog'
 import { Metadata } from 'next'
 import { notFound,permanentRedirect } from 'next/navigation'
 import Link from 'next/link'
@@ -12,11 +12,6 @@ export const dynamic = 'force-dynamic'
 
 const sql = postgres(process.env.DATABASE_URL!, { ssl: 'require' })
 
-function parseVariants(mv: any): { type: string; price: string; link: string; image_url?: string }[] {
-  if (typeof mv === 'string') { try { mv = JSON.parse(mv) } catch { return [] } }
-  return Array.isArray(mv) ? mv : []
-}
-
 function parsePriceToNumber(price: string): string | null {
   const match = (price || '').replace(/\./g, '').match(/(\d+),?(\d{0,2})/)
   if (!match) return null
@@ -24,40 +19,14 @@ function parsePriceToNumber(price: string): string | null {
   return `${match[1]}.${cents}`
 }
 
-const supplierName = (s: string | null) => {
-  if (s === 'reserva-ink-dtg') return 'Reserva INK'
-  if (s === 'uma-penca-dtf') return 'Uma Penca'
-  return 'Ô bicha!'
-}
-
-// Cada tipo de variante pertence a um fabricante específico — importante pra produtos que misturam os dois
-const VARIANT_TYPE_TO_SUPPLIER: Record<string, string> = {
-  'Camiseta': 'Reserva INK',
-  'Regata': 'Reserva INK',
-  'Cropped': 'Reserva INK',
-  'Cropped Moletom': 'Reserva INK',
-  'Camiseta Oversized': 'Reserva INK',
-  'Camiseta Algodão Peruano': 'Reserva INK',
-  'Camiseta Infantil': 'Reserva INK',
-  'Hoodie Moletom': 'Reserva INK',
-  'Suéter Moletom': 'Reserva INK',
-  'Dry Fit': 'Uma Penca',
-  'Ecobag': 'Uma Penca',
-  'Caneca': 'Uma Penca',
-  'Kit de Bottons': 'Uma Penca',
-}
-
-function sellerForVariant(variantType: string, fallbackSupplier: string | null): string {
-  return VARIANT_TYPE_TO_SUPPLIER[variantType] || supplierName(fallbackSupplier)
-}
-
 async function getProduct(slug: string) {
   await ensureCatalog()
   const [product] = await sql`SELECT * FROM products WHERE slug = ${slug} LIMIT 1`
   if(!product)return null
   const [canonical]=await sql`SELECT * FROM products WHERE id=${product.catalog_group_id||product.id} LIMIT 1`
-  const resolved=canonical||product
-  return buildCatalog([resolved as SourceProduct]).length?resolved:null
+  const resolved=(canonical||product) as unknown as SourceProduct & {description?: string; category: string; slug: string}
+  const design=buildCatalog([resolved as SourceProduct])[0]
+  return design ? {...resolved, image_url:design.image, variants:design.variants} : null
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -67,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cleanName=product.name.replace(/\s*[|—–]\s*Ô\s*bicha!.*$/i,'').trim();
   const desc = product.description?.replace(/<[^>]+>/g,'') || `${product.name} — camiseta LGBT com orgulho, deboche e resistência. Compre na Ô bicha!`
   return {
-    title: `${/camiseta/i.test(cleanName)||!buildCatalog([product as SourceProduct])[0]?.variants.some(v=>/camiseta/i.test(v.type))?cleanName:'Camiseta '+cleanName} — Ô bicha!`,
+    title: `${/camiseta/i.test(cleanName)||!product.variants.some(v=>/camiseta/i.test(v.type))?cleanName:'Camiseta '+cleanName} — Ô bicha!`,
     description: desc.slice(0, 160),
     alternates: { canonical: `https://www.obicha.com.br/produtos/${product.slug||slug}` },
     openGraph: {
@@ -85,13 +54,13 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound()
   if(product.slug&&product.slug!==slug)permanentRedirect('/produtos/'+encodeURIComponent(product.slug))
 
-  const variants = (buildCatalog([product as SourceProduct])[0]?.variants || []).map(v=>({...v,image_url:v.image}))
+  const variants = product.variants.map(v=>({...v,image_url:v.image}))
   const hasVariants = variants.length > 0
 
   // Do not publish missing prices as zero or infer inventory at the external checkout.
   const offers=variants.flatMap(v=>{
     const price=parsePriceToNumber(v.price);if(!price||Number(price)<=0)return [];
-    return [{'@type':'Offer',name:v.type,price,priceCurrency:'BRL',url:v.link,seller:{'@type':'Organization',name:supplier(v.link)==='reserva'?'Reserva Ink':'Uma Penca'}}];
+    return [{'@type':'Offer',name:v.type,price,priceCurrency:'BRL',url:v.link,seller:{'@type':'Organization',name:'Reserva Ink'}}];
   });
 
   const jsonLd = {
@@ -118,7 +87,7 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
     SELECT * FROM products
     WHERE category = ${product.category} AND id != ${product.id} AND hidden=false AND (catalog_group_id IS NULL OR catalog_group_id=id)
     ORDER BY created_at DESC LIMIT 16`
-  const relatedProducts=relatedRows.filter(p=>p.slug&&buildCatalog([p as SourceProduct]).length).slice(0,4)
+  const relatedProducts=buildCatalog(relatedRows as unknown as SourceProduct[]).filter(p=>p.slug).slice(0,4)
 
   return (
     <>
@@ -196,7 +165,7 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
                           <p style={{ opacity: .6, fontSize: '.85rem' }}>{v.price}</p>
                         </div>
                       </div>
-                      <a href={v.link} target="_blank" rel="noopener noreferrer" className="btn-loja-sm">Ver na {supplier(v.link)==='reserva'?'Reserva Ink':'Uma Penca'} ↗</a>
+                      <a href={v.link} target="_blank" rel="noopener noreferrer" className="btn-loja-sm">Ver na Reserva Ink ↗</a>
                     </div>
                   ))}
                 </div>
@@ -216,19 +185,19 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
 
         <Reviews productLinks={variants.map(v=>v.link)}/>
 
-        {(relatedProducts as any[]).length > 0 && (
+        {relatedProducts.length > 0 && (
           <div style={{ maxWidth: 1100 }}>
             <p style={{ fontFamily: 'var(--font-bebas)', fontSize: '.85rem', letterSpacing: '3px', color: 'var(--gold)', marginBottom: '1.5rem' }}>VOCÊ TAMBÉM PODE GOSTAR</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '1.5rem' }}>
-              {(relatedProducts as any[]).map((p: any) => (
+              {relatedProducts.map(p => (
                 <Link key={p.id} href={`/produtos/${p.slug}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
-                  {p.image_url
-                    ? <img src={p.image_url} alt={p.name} style={{ width: '100%', aspectRatio: 1, objectFit: 'cover', display: 'block' }} />
+                  {p.image
+                    ? <img src={p.image} alt={p.name} style={{ width: '100%', aspectRatio: 1, objectFit: 'cover', display: 'block' }} />
                     : <div style={{ width: '100%', aspectRatio: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,.05)', fontSize: '2rem', opacity: .3 }}>👕</div>
                   }
                   <div style={{ padding: '.9rem' }}>
                     <p style={{ fontSize: '.85rem', fontWeight: 700, lineHeight: 1.3, marginBottom: '.3rem' }}>{p.name}</p>
-                    <p style={{ fontSize: '.8rem', opacity: .6 }}>{p.price}</p>
+                    <p style={{ fontSize: '.8rem', opacity: .6 }}>{p.variants[0].price}</p>
                   </div>
                 </Link>
               ))}

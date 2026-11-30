@@ -7,14 +7,14 @@ for(const name of ['Hoodie Moletom','Suéter Moletom','Cropped Moletom'])assert.
 const filters={search:'rainbow',family:'sweatshirt',store:'reserva',collection:'Pride',status:'visible'};
 assert.equal(filterCatalogProducts([product],filters).length,1);assert.equal(filterCatalogProducts([product],{...filters,store:'penca'}).length,0);
 const winterHidden={...product,...applyVisibility(product,{scope:'models',family:'sweatshirt',store:'reserva',visible:false})};
-assert.deepEqual(buildCatalog([winterHidden])[0].variants.map(v=>v.type),['Camiseta','Ecobag']);
+assert.deepEqual(buildCatalog([winterHidden])[0].variants.map(v=>v.type),['Camiseta']);
 assert.equal(visibilityStatus(winterHidden),'visible');
 assert.equal(filterCatalogProducts([winterHidden],filters).length,1); // Hidden models can be found to re-enable later.
-console.log('PASS Moletom filter and bulk hide cover all three styles while cotton and ecobag stay visible');
+console.log('PASS Moletom filter and bulk hide cover all three styles while Reserva cotton stays visible');
 const feed=parseReservaFeed('id\ttitle\tlink\tprice\tavailability\n'+product.manual_variants.filter(v=>v.link.startsWith(r)).map((v,i)=>`${i+1}\tCat\t${v.link}\t120.00 BRL\tin stock`).join('\n'));
 const synced={...winterHidden,manual_variants:reconcileReserva(winterHidden,feed)};
-assert.equal(buildCatalog([synced])[0].variants.length,2);
-const restored={...synced,...applyVisibility(synced,{scope:'models',family:'sweatshirt',store:'all',visible:true})};assert.equal(buildCatalog([restored])[0].variants.length,5);
+assert.equal(buildCatalog([synced])[0].variants.length,1);
+const restored={...synced,...applyVisibility(synced,{scope:'models',family:'sweatshirt',store:'all',visible:true})};assert.equal(buildCatalog([restored])[0].variants.length,4);
 console.log('PASS Supplier sync preserves model visibility and re-enable restores the models without recataloging');
 const hidden={...product,...applyVisibility(product,{scope:'designs',visible:false})};assert.equal(buildCatalog([hidden]).length,0);assert.equal(visibilityStatus(hidden),'hidden');
 const hiddenSynced={...hidden,manual_variants:reconcileReserva(hidden,feed)};assert.equal(buildCatalog([hiddenSynced]).length,0);
@@ -26,7 +26,7 @@ const reenabled={...unavailable,...applyVisibility(unavailable,{scope:'models',f
 const paused={...product,manual_variants:product.manual_variants.map(v=>({...v,active:false}))};assert.equal(visibilityStatus(paused),'paused');assert.equal(buildCatalog([paused]).length,0);
 console.log('PASS Re-enable never overrides supplier unavailability; editorial pauses have a distinct status');
 const mixed={...product,manual_variants:[...product.manual_variants,{type:'Hoodie Moletom',link:p+'hoodie',price:'180'}]};
-const supplierScoped={...mixed,...applyVisibility(mixed,{scope:'models',family:'sweatshirt',store:'reserva',visible:false})};assert(buildCatalog([supplierScoped])[0].variants.some(v=>v.link===p+'hoodie'));
+const supplierScoped={...mixed,...applyVisibility(mixed,{scope:'models',family:'sweatshirt',store:'reserva',visible:false})};assert(supplierScoped.manual_variants.some(v=>v.link===p+'hoodie'&&v.active));assert(!buildCatalog([supplierScoped])[0].variants.some(v=>v.link===p+'hoodie'));
 const single={id:2,name:'Regata',category:'regata',link:r+'regata',price:'100',manual_variants:[]};const singleHidden={...single,...applyVisibility(single,{scope:'models',family:'tank',visible:false})};assert.equal(buildCatalog([singleHidden]).length,0);
 console.log('PASS Partner-specific actions do not hide other partners and legacy single-model records are supported');
 const schema=fs.readFileSync('lib/storefront/migrate-catalog.ts','utf8');assert(schema.includes('hidden BOOLEAN NOT NULL DEFAULT FALSE'));

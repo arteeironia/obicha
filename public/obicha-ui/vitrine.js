@@ -5,7 +5,7 @@ window.mountObichaVitrine = function(data) {
   const L = window.ObichaLogic, products = data.products, sizeGuides = window.OBICHA_SIZES || {};
   const $ = id => document.getElementById(id);
   const escape = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const storeName = key => key === 'reserva' ? 'Reserva Ink' : 'Uma Penca';
+  const storeName = () => 'Reserva Ink';
   let homeContent = data.content, disposeCampaigns;
   function openAnyProduct(id) { const before={...filters};filters={search:'',model:'all',store:'all',collection:'all'};openProduct(id);filters=before; }
   function renderHomeContent(content) {

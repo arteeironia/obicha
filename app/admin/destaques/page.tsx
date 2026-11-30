@@ -315,7 +315,7 @@ export default function AdminDestaques() {
                   </div>
                   <div>
                     <label className="block text-xs tracking-widest uppercase opacity-60 mb-2">Link do produto</label>
-                    <input style={inputStyle} value={form.link} onChange={e => setForm(f => ({ ...f, link: e.target.value }))} placeholder="https://umapenca.com/obicha/..." />
+                    <input style={inputStyle} value={form.link} onChange={e => setForm(f => ({ ...f, link: e.target.value }))} placeholder="https://www.obicha.com.br/produtos..." />
                   </div>
                 </>
               )}

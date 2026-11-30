@@ -1,4 +1,5 @@
 import sanitizeHtml from 'sanitize-html'
+import {supplier} from './storefront/catalog'
 export function safeHtml(value: unknown) {
  return sanitizeHtml(typeof value==='string'?value:'', {
   allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'h1', 'h2', 'span', 'font'],
@@ -7,6 +8,9 @@ export function safeHtml(value: unknown) {
   allowedSchemesByTag:{img:['https']},
   allowProtocolRelative:false,
   allowedStyles:{'*':{'text-align':[/^(left|right|center|justify)$/],color:[/^#[0-9a-fA-F]{3,8}$/], 'font-weight':[/^(bold|normal|[1-9]00)$/]}},
-  transformTags:{a:sanitizeHtml.simpleTransform('a',{rel:'noopener noreferrer'})}
+  transformTags:{a:(_tag, attributes)=>({
+   tagName:'a',
+   attribs:{...attributes,...(supplier(attributes.href)==='penca'?{href:'/produtos'}:{}),rel:'noopener noreferrer'},
+  })}
  })
 }

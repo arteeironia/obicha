@@ -48,4 +48,4 @@ Você não precisa esperar a Parada para vestir sua identidade. Algumas formas d
 
 A Ô bicha! nasceu para ocupar esse espaço: moda queer feita no Brasil, por brasileiros, para a comunidade brasileira. Sem copiar referências estrangeiras, sem performar diversidade — só a expressão genuína de quem vive isso.
 
-**[Explorar a coleção queer →](https://umapenca.com/obicha/)**
+**[Explorar a coleção queer →](https://www.obicha.com.br/produtos)**

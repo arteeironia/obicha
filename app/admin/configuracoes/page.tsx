@@ -82,7 +82,7 @@ export default function AdminConfiguracoes() {
       <div className="border rounded p-6 mt-6" style={{ borderColor: 'rgba(163,43,34,0.2)', background: 'var(--admin-paper)' }}>
         <h2 className="font-bebas text-xl tracking-widest mb-4" style={{ color: 'var(--gold)' }}>🌐 Links Rápidos</h2>
         <div className="space-y-2 text-sm opacity-60">
-          <p>🛍 Loja: <a href="https://umapenca.com/obicha/" target="_blank" className="underline" style={{ color: 'var(--gold)' }}>umapenca.com/obicha</a></p>
+          <p>🛍 Loja: <a href="https://www.obicha.com.br/produtos" target="_blank" className="underline" style={{ color: 'var(--gold)' }}>Catálogo Ô bicha!</a></p>
           <p>📷 Instagram: <a href="https://www.instagram.com/obicha_camisetas/" target="_blank" className="underline" style={{ color: 'var(--gold)' }}>@obicha_camisetas</a></p>
           <p>🎵 TikTok: <a href="https://www.tiktok.com/@arteironia" target="_blank" className="underline" style={{ color: 'var(--gold)' }}>@arteironia</a></p>
           <p>📌 Pinterest: <a href="https://br.pinterest.com/Obicha_camisetas/" target="_blank" className="underline" style={{ color: 'var(--gold)' }}>Obicha_camisetas</a></p>

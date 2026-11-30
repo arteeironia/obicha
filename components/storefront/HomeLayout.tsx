@@ -59,14 +59,10 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <option value="cotton">Camiseta de algodão</option>
 <option value="peruvian">Algodão peruano</option>
 <option value="stonewashed">Camiseta estonada</option>
-<option value="dryfit">Dry fit</option>
 <option value="tank">Regata</option>
 <option value="oversized">Oversized</option>
 <option value="sweatshirt">Moletom</option>
 <option value="cropped">Cropped</option>
-<option value="ecobag">Ecobag</option>
-<option value="bottoms">Bottons</option>
-<option value="mug">Caneca</option>
 </select>
 </label>
       <div className="model-detail" id="model-panel" aria-live="polite">
@@ -122,10 +118,6 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <option value="oversized">Oversized</option>
 <option value="sweatshirt">Moletom</option>
 <option value="cropped">Cropped</option>
-<option value="dryfit">Dry fit</option>
-<option value="ecobag">Ecobag</option>
-<option value="bottoms">Bottons</option>
-<option value="mug">Caneca</option>
 </select>
 </label>
 </div>
@@ -164,7 +156,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <article >
 <span >01</span>
 <h3 >Escolha sua estampa</h3>
-<p >A foto mostra um exemplo. Abaixo dela, você encontra todas as opções de roupa e acessórios daquela estampa.</p>
+<p >A foto mostra um exemplo. Abaixo dela, você encontra todas as opções de roupa daquela estampa.</p>
 </article>
 <article >
 <span >02</span>
@@ -182,12 +174,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <span className="partner-name">RESERVA INK</span>
 <p >Algodão, peruano, regata, oversized, cropped e moletom, conforme a estampa.</p>
 </div>
-<div >
-<span className="partner-name">UMA PENCA</span>
-<p >Dry fit, ecobags, bottons e canecas. Cada opção abre seu produto na Uma Penca.</p>
-</div>
 <div className="partner-help">
-<p >Compras em parceiras diferentes<br  />têm pedidos e fretes separados.</p>
 <a href="https://wa.me/5519989254769" target="_blank" rel="noopener noreferrer">Dúvida sobre seu pedido? Chama a gente ↗</a>
 </div>
 </div>
@@ -206,7 +193,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <blockquote >Pegamos uma palavra que tentaram usar para nos silenciar e a transformamos no nosso maior selo de orgulho, autoridade visual e estilo.</blockquote>
 <p >A Ô bicha! nasceu da urgência de ressignificar. Tem a vibração da Pop Art, a paixão pela cultura geek e a potência da cultura queer. Tem marra, representatividade e deboche fino.</p>
 <p >É pra quem já ouviu que precisava baixar o tom, esconder o afeto ou caber num padrão. Pra quem ocupa as ruas e quer se reconhecer no que veste.</p>
-<p className="manifesto-punch">Camisetas, ecobags, canecas e bottons.<br  />Manifestos portáteis. Pra existir do seu jeito.</p>
+<p className="manifesto-punch">Camisetas e outras peças.<br  />Manifestos portáteis. Pra existir do seu jeito.</p>
 <a className="text-link" href="/blog/quando-a-arte-e-ironia-virou-o-bicha-1779670650134" target="_blank" rel="noopener noreferrer">Como a Arte &amp; Ironia virou Ô bicha! ↗</a>
 </div>
 </div>
@@ -230,7 +217,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <article >
 <span >02 / SOB DEMANDA</span>
 <h3 >A peça começa no seu pedido.</h3>
-<p >Nossas parceiras produzem depois da compra. A Ô bicha! cria a estampa; elas fabricam e entregam.</p>
+<p >A Ô bicha! cria a estampa. A Reserva Ink produz e envia a peça depois da compra.</p>
 </article>
 <article >
 <span >03 / CUIDADO</span>
@@ -246,7 +233,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <h2 id="cause-title">O orgulho veste.<br  />
 <em >O apoio transforma.</em>
 </h2>
-<p >As compras pela Uma Penca ajudam o Instituto Amargen. Sua estampa também pode fortalecer uma rede de acolhimento e apoio.</p>
+<p >Conheça o trabalho do Instituto Amargen e sua rede de acolhimento e apoio.</p>
 <div className="cause-actions">
 <a className="button navy" href="/projeto-social">Conheça o projeto social ↗</a>
 <a className="text-link" href="https://institutoamargen.com.br" target="_blank" rel="noopener noreferrer">Conheça o Instituto ↗</a>
@@ -347,7 +334,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </details>
 <div id="product-reviews" className="product-review-panel" hidden>
 </div>
-<p className="dialog-label" id="partner-choice-label">Disponível nas duas parceiras</p>
+<p className="dialog-label" id="partner-choice-label">Loja deste modelo</p>
 <div id="partner-options" className="partner-options" role="group" aria-label="Loja parceira deste modelo">
 </div>
 <div className="purchase-panel">

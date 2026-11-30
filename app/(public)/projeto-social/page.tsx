@@ -67,10 +67,10 @@ export default function ProjetoSocialPage() {
           <div style={{ maxWidth:700, position:'relative' }}>
             <span style={{ fontFamily:'var(--font-bebas)', fontSize:'.85rem', letterSpacing:'5px', color:'rgba(242,235,217,.7)', display:'block', marginBottom:'.5rem' }}>★ Resistência que transforma ★</span>
             <h1 style={{ fontFamily:'var(--font-playfair)', fontSize:'clamp(2.5rem,5vw,4.5rem)', fontWeight:900, lineHeight:1.1, marginBottom:'1.5rem', color:'var(--creme)' }}>
-              Moda que<br /><em style={{ color:'var(--gold)' }}>financia a luta.</em>
+              Moda e<br /><em style={{ color:'var(--gold)' }}>resistência.</em>
             </h1>
             <p style={{ fontSize:'1.1rem', lineHeight:1.9, color:'rgba(242,235,217,.85)', maxWidth:580 }}>
-              A Ô bicha! acredita que moda e resistência andam juntas. Por isso, parte de cada venda vai direto para grupos e organizações LGBTQ+ que fazem a diferença na vida real — na rua, na periferia, no acolhimento de quem mais precisa.
+              A Ô bicha! acredita que moda e resistência andam juntas. Aqui você pode conhecer iniciativas LGBTQ+ e apresentar sua organização à Ô bicha!
             </p>
           </div>
         </div>
@@ -84,7 +84,6 @@ export default function ProjetoSocialPage() {
             </h2>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:'1.5rem' }}>
               {[
-                { num:'01', title:'Você compra', desc:'As compras da Ô bicha! pela Uma Penca ajudam o Instituto Amargen.' },
                 { num:'02', title:'Conheça a causa', desc:'O Instituto Amargen constrói uma rede de acolhimento e apoio.' },
                 { num:'03', title:'Veja o projeto', desc:'Conheça a atuação do Instituto pelo seu site e pelas suas redes.' },
                 { num:'04', title:'Converse com a gente', desc:'Use o formulário para apresentar sua organização ou tirar dúvidas.' },

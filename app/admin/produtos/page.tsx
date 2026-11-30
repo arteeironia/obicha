@@ -73,7 +73,7 @@ export default function AdminProdutos() {
 
   async function syncReserva(){
    setSyncing(true);setNotice('');
-   try{const response=await fetch('/api/sync-feed',{method:'POST'});const data=await response.json();if(!response.ok)throw new Error(data.error);setNotice(`${data.imported||0} estampas novas adicionadas com ${data.importedModels||0} modelos. ${data.updated} estampas conferidas. ${data.unavailable} opções indisponíveis. Uma Penca preservada.`);await load()}catch(error){setNotice(error instanceof Error?error.message:'Falha na sincronização.')}finally{setSyncing(false)}
+   try{const response=await fetch('/api/sync-feed',{method:'POST'});const data=await response.json();if(!response.ok)throw new Error(data.error);setNotice(`${data.imported||0} estampas novas adicionadas com ${data.importedModels||0} modelos. ${data.updated} estampas conferidas. ${data.unavailable} opções indisponíveis.`);await load()}catch(error){setNotice(error instanceof Error?error.message:'Falha na sincronização.')}finally{setSyncing(false)}
   }
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -149,7 +149,7 @@ export default function AdminProdutos() {
 
   async function handleSave() {
     if(!form.name.trim()){setNotice('Dê um nome à estampa antes de salvar.');return}
-    if(!form.hidden&&!supplier(form.link)&&!form.manual_variants.some(v=>supplier(v.link))){setNotice('Informe um link válido da Reserva Ink ou Uma Penca, ou marque a estampa como oculta para terminar depois.');return}
+    if(!form.hidden&&supplier(form.link)!=='reserva'&&!form.manual_variants.some(v=>supplier(v.link)==='reserva')){setNotice('Informe um link válido da Reserva Ink, ou marque a estampa como oculta para terminar depois.');return}
     setSaving(true)
     const method = editProduct ? 'PATCH' : 'POST'
     // quando há variantes, preço/link do produto viram apenas fallback — usa a primeira variante como referência
