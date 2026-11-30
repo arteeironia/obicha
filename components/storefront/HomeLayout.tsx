@@ -142,44 +142,11 @@ export default function HomeLayout({products,content}:{products:Design[];content
       <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. Confira o preço final e a disponibilidade na Reserva Ink.</p>
     </section>
     <section className="how-section" id="como-comprar" aria-labelledby="how-title">
-<div className="wrap">
-<div className="section-head">
-<div >
-<p className="eyebrow">03 / SEM MISTÉRIO</p>
-<h2 id="how-title">A estampa é nossa.<br  />
-<em >A compra é na Reserva Ink.</em>
-</h2>
-</div>
-<p >A Ô bicha! cria a estampa. A Reserva Ink recebe o pedido, produz e entrega a peça.</p>
-</div>
-<div className="steps">
-<article >
-<span >01</span>
-<h3 >Escolha sua estampa</h3>
-<p >A foto mostra um exemplo. Abaixo dela, você encontra todas as opções de roupa daquela estampa.</p>
-</article>
-<article >
-<span >02</span>
-<h3 >Encontre seu modelo</h3>
-<p >Compare tecido, caimento e preço para escolher a sua peça.</p>
-</article>
-<article >
-<span >03</span>
-<h3 >Finalize na Reserva Ink</h3>
-<p >O botão abre o produto escolhido. Lá você seleciona tamanho e cor, calcula o frete e paga.</p>
-</article>
-</div>
-<div className="partner-row">
-<div >
-<span className="partner-name">RESERVA INK</span>
-<p >Algodão, peruano, regata, oversized, cropped e moletom, conforme a estampa.</p>
-</div>
-<div className="partner-help">
-<a href="https://wa.me/5519989254769" target="_blank" rel="noopener noreferrer">Dúvida sobre seu pedido? Chama a gente ↗</a>
-</div>
-</div>
-</div>
-</section>
+      <div className="wrap">
+        <h2 id="how-title">Como comprar</h2>
+        <p>A Reserva Ink produz e entrega. Você escolhe tamanho e cor, calcula o frete e pode pagar no cartão em até 6x sem juros por lá.</p>
+      </div>
+    </section>
     <section className="manifesto-section" id="manifesto" aria-labelledby="manifesto-title">
 <div className="wrap manifesto-layout">
 <div >
@@ -331,7 +298,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </p>
 <a className="button red buy-link" id="buy-link" target="_blank" rel="noopener noreferrer">
 </a>
-<p className="purchase-note">Tamanho, cor, frete e pagamento são escolhidos na loja. O preço final é o de lá.</p>
+<p className="purchase-note">Até 6x sem juros no cartão. Escolha tamanho e cor e calcule o frete na Reserva Ink.</p>
 </div>
 </div>
 </div>

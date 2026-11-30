@@ -6,7 +6,7 @@ import Link from 'next/link'
 import postgres from 'postgres'
 import Reviews from '@/components/reviews/Reviews'
 import ShareProduct from '@/components/ShareProduct'
-import ZoomableProductImage from '@/components/ZoomableProductImage'
+import ProductPurchase from '@/components/storefront/ProductPurchase'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,14 +48,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function ProdutoPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProdutoPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{model?: string}> }) {
   const { slug } = await params
   const product = await getProduct(slug)
   if (!product) notFound()
   if(product.slug&&product.slug!==slug)permanentRedirect('/produtos/'+encodeURIComponent(product.slug))
 
-  const variants = product.variants.map(v=>({...v,image_url:v.image}))
-  const hasVariants = variants.length > 0
+  const variants = product.variants
+  const {model} = await searchParams
 
   // Do not publish missing prices as zero or infer inventory at the external checkout.
   const offers=variants.flatMap(v=>{
@@ -117,6 +117,15 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
         .obicha-legacy .btn-loja-sm:hover { background:var(--gold); color:var(--navy); }
         .obicha-legacy .product-card { background:rgba(26,39,68,.03); border:1px solid rgba(212,168,67,.15); border-radius:4px; overflow:hidden; transition:all .4s; }
         .obicha-legacy .product-card:hover { border-color:var(--gold); box-shadow:0 12px 24px rgba(0,0,0,.35); }
+        .purchase-detail { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,5vw,3.5rem); align-items:start; max-width:1100px; margin-bottom:4rem; }
+        .purchase-detail-info { display:grid; gap:1rem; justify-items:start; }
+        .purchase-detail-info h1 { margin:0; font:900 clamp(1.8rem,4vw,2.6rem)/1.15 var(--font-playfair); }
+        .purchase-detail-info p { margin:0; line-height:1.6; }
+        .purchase-model { display:grid; gap:.4rem; width:100%; }
+        .purchase-model select { padding:.75rem; font:inherit; border:1px solid currentColor; border-radius:4px; }
+        .purchase-detail-price { display:grid; gap:.2rem; }
+        .purchase-detail-price strong { font-size:1.6rem; }
+        .purchase-detail .size-guide { width:100%; }
         @media(max-width:900px) { .obicha-legacy .sidebar { display:none; } .obicha-legacy .main { margin-left:0; padding:2rem 1.5rem; } .obicha-legacy .product-detail { grid-template-columns:1fr!important; } }
       `}</style>
 
@@ -125,63 +134,9 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
       <main className="main">
         <Link href="/produtos" className="back-link">← Todos os produtos</Link>
 
-        <div className="product-detail" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3.5rem', maxWidth: 1100, marginBottom: '5rem' }}>
-          <div>
-            {product.image_url ? (
-              <ZoomableProductImage src={product.image_url} alt={product.name} square={false} />
-            ) : (
-              <div style={{ width: '100%', aspectRatio: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,.05)', fontSize: '4rem', opacity: .3, borderRadius: 4 }}>👕</div>
-            )}
-          </div>
-
-          <div>
-            <span style={{ fontFamily: 'var(--font-bebas)', fontSize: '.8rem', letterSpacing: '3px', color: 'var(--gold)', display: 'block', marginBottom: '.8rem' }}>
-              FOTO DE REFERÊNCIA · ESCOLHA SEU MODELO
-            </span>
-            <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(1.8rem,4vw,2.6rem)', fontWeight: 900, lineHeight: 1.15, marginBottom: '1.2rem' }}>
-              {product.name}
-            </h1>
-
-            <ShareProduct name={product.name} slug={product.slug} />
-            {product.description && (
-              <p style={{ opacity: .75, lineHeight: 1.7, marginBottom: '2rem', fontSize: '.95rem' }}>{product.description}</p>
-            )}
-
-            <p style={{marginBottom:24}}><Link href={`/?product=${product.id}`} className="btn-loja">Comparar modelos e consultar medidas →</Link></p>
-            {hasVariants ? (
-              <div>
-                <p style={{ fontFamily: 'var(--font-bebas)', fontSize: '.8rem', letterSpacing: '2px', opacity: .6, marginBottom: '1rem' }}>ESCOLHA O MODELO</p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '.7rem' }}>
-                  {variants.map((v, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '.9rem 1.1rem', background: 'rgba(255,255,255,.03)', border: '1px solid rgba(212,168,67,.15)', borderRadius: 4 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '.9rem' }}>
-                        {(v.image_url || product.image_url) && (
-                          <div style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 4, overflow: 'hidden', border: '1px solid rgba(212,168,67,.15)' }}>
-                            <ZoomableProductImage src={v.image_url || product.image_url} alt={`${product.name} — ${v.type}`} />
-                          </div>
-                        )}
-                        <div>
-                          <p style={{ fontWeight: 700, fontSize: '.95rem' }}>{v.type}</p>
-                          <p style={{ opacity: .6, fontSize: '.85rem' }}>{v.price}</p>
-                        </div>
-                      </div>
-                      <a href={v.link} target="_blank" rel="noopener noreferrer" className="btn-loja-sm">Ver na Reserva Ink ↗</a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div>
-                <p style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.6rem', color: 'var(--gold)', marginBottom: '1.2rem' }}>{product.price}</p>
-                <a href={product.link} target="_blank" className="btn-loja">Comprar na loja ↗</a>
-              </div>
-            )}
-
-            <p style={{ opacity: .4, fontSize: '.78rem', marginTop: '2rem', fontStyle: 'italic', fontFamily: 'var(--font-playfair)' }}>
-              A Ô bicha! cria a estampa. A Reserva Ink cuida da compra, da produção e da entrega.
-            </p>
-          </div>
-        </div>
+        <ProductPurchase name={product.name} image={product.image_url} description={product.description} variants={variants} initialModel={model}>
+          <ShareProduct name={product.name} slug={product.slug} />
+        </ProductPurchase>
 
         <Reviews productLinks={variants.map(v=>v.link)}/>
 
