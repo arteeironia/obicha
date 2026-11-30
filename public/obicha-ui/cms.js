@@ -12,7 +12,7 @@ function visibleBanners(config, now = Date.now(), preview = false) {
 function safeDestination(value) {
   if (typeof value !== 'string' || /[\x00-\x20\\]/.test(value)) return false;
   if (value.startsWith('/') && !value.startsWith('//')) return true;
-  try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && ['lojareservaink.obicha.com.br','reserva.ink','www.reserva.ink','www.obicha.com.br','obicha.com.br','institutoamargen.com.br'].includes(u.hostname); } catch { return false; }
+  try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && ['lojareservaink.obicha.com.br','reserva.ink','www.reserva.ink','www.obicha.com.br','obicha.com.br'].includes(u.hostname); } catch { return false; }
 }
 function safeImage(value) {
   if(typeof value !== 'string')return false; if(value==='')return true; try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='res.cloudinary.com'&&!u.username&&!u.password;}catch{return false;}

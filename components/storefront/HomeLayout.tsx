@@ -226,23 +226,6 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </article>
 </div>
 </section>
-    <section className="cause-section" id="causa" aria-labelledby="cause-title">
-<div className="wrap cause-layout">
-<div >
-<p className="eyebrow">NOSSA CAUSA / INSTITUTO AMARGEN</p>
-<h2 id="cause-title">O orgulho veste.<br  />
-<em >O apoio transforma.</em>
-</h2>
-<p >Conheça o trabalho do Instituto Amargen e sua rede de acolhimento e apoio.</p>
-<div className="cause-actions">
-<a className="button navy" href="/projeto-social">Conheça o projeto social ↗</a>
-<a className="text-link" href="https://institutoamargen.com.br" target="_blank" rel="noopener noreferrer">Conheça o Instituto ↗</a>
-</div>
-</div>
-<blockquote >“Amar gente<br  />é o nosso<br  />
-<em >compromisso.</em>”</blockquote>
-</div>
-</section>
     <section className="universe-section wrap" id="universo" aria-labelledby="universe-title">
 <div className="section-head">
 <div >

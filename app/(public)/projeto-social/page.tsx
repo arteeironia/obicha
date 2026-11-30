@@ -70,33 +70,12 @@ export default function ProjetoSocialPage() {
               Moda e<br /><em style={{ color:'var(--gold)' }}>resistência.</em>
             </h1>
             <p style={{ fontSize:'1.1rem', lineHeight:1.9, color:'rgba(242,235,217,.85)', maxWidth:580 }}>
-              A Ô bicha! acredita que moda e resistência andam juntas. Aqui você pode conhecer iniciativas LGBTQ+ e apresentar sua organização à Ô bicha!
+              A Ô bicha! acredita que moda e resistência andam juntas. Este espaço é para organizações LGBTQ+ que queiram apresentar seu trabalho e conversar com a Ô bicha!
             </p>
           </div>
         </div>
 
         <div style={{ padding:'5rem 4rem', maxWidth:'calc(var(--sidebar) + 860px)' }}>
-          {/* Como funciona */}
-          <div style={{ marginBottom:'4rem' }}>
-            <span style={{ fontFamily:'var(--font-bebas)', fontSize:'.85rem', letterSpacing:'5px', color:'var(--gold)', display:'block', marginBottom:'.5rem' }}>★ Como funciona ★</span>
-            <h2 style={{ fontFamily:'var(--font-playfair)', fontSize:'clamp(1.8rem,3vw,2.5rem)', fontWeight:900, marginBottom:'2rem' }}>
-              Simples, transparente e direto.
-            </h2>
-            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))', gap:'1.5rem' }}>
-              {[
-                { num:'02', title:'Conheça a causa', desc:'O Instituto Amargen constrói uma rede de acolhimento e apoio.' },
-                { num:'03', title:'Veja o projeto', desc:'Conheça a atuação do Instituto pelo seu site e pelas suas redes.' },
-                { num:'04', title:'Converse com a gente', desc:'Use o formulário para apresentar sua organização ou tirar dúvidas.' },
-              ].map(item => (
-                <div key={item.num} style={{ padding:'1.5rem', border:'1px solid rgba(212,168,67,.2)', background:'rgba(255,255,255,.02)', borderRadius:4, borderTop:'3px solid var(--gold)', position:'relative', overflow:'hidden' }}>
-                  <span style={{ position:'absolute', top:'-1rem', right:'1rem', fontFamily:'var(--font-playfair)', fontSize:'5rem', color:'rgba(212,168,67,.06)', fontWeight:900, lineHeight:1 }}>{item.num}</span>
-                  <h3 style={{ fontFamily:'var(--font-bebas)', letterSpacing:'2px', color:'var(--gold)', marginBottom:'.5rem', fontSize:'1.1rem' }}>{item.title}</h3>
-                  <p style={{ fontSize:'.88rem', opacity:.7, lineHeight:1.6 }}>{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Quem pode se candidatar */}
           <div style={{ marginBottom:'4rem', padding:'2.5rem', background:'rgba(192,40,28,.08)', border:'1px solid rgba(192,40,28,.2)', borderRadius:4 }}>
             <h2 style={{ fontFamily:'var(--font-playfair)', fontSize:'1.8rem', fontWeight:900, color:'var(--gold)', marginBottom:'1rem' }}>
