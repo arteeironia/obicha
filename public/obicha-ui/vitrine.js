@@ -47,7 +47,7 @@ window.mountObichaVitrine = function(data) {
     $('clear-filters').hidden = !Object.entries(filters).some(([k,v]) => k==='search' ? !!v : v!=='all');
     $('empty-state').hidden = !!matches.length;
     $('load-more').hidden=matches.length<=visibleCount;
-    $('catalog-note').textContent='Catálogo Ô bicha!. A foto é um exemplo: as opções disponíveis aparecem em cada estampa. Preço final e disponibilidade são os da loja parceira.';
+    $('catalog-note').textContent='Catálogo Ô bicha!. A foto é um exemplo: as opções disponíveis aparecem em cada estampa. Confira o preço final e a disponibilidade na Reserva Ink.';
     $('product-grid').innerHTML = matches.slice(0,visibleCount).map(p => {
       const vs = L.matchingVariants(p,filters), prices = vs.map(v=>L.price(v.price)).filter(v=>v!==null), minimum = prices.length?Math.min(...prices):null;
       const availableModels=familyOrder.filter(key=>vs.some(v=>L.family(v.type)===key));

@@ -178,7 +178,7 @@ export default async function ProdutoPage({ params }: { params: Promise<{ slug: 
             )}
 
             <p style={{ opacity: .4, fontSize: '.78rem', marginTop: '2rem', fontStyle: 'italic', fontFamily: 'var(--font-playfair)' }}>
-              A compra é feita direto na loja parceira — a Ô bicha! cuida da curadoria e do design.
+              A Ô bicha! cria a estampa. A Reserva Ink cuida da compra, da produção e da entrega.
             </p>
           </div>
         </div>

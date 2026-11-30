@@ -82,7 +82,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </div>
 <button className="button navy" id="see-model">Ver estampas neste modelo ↓</button>
 </div>
-      <p className="model-source">A parceira e os detalhes da peça aparecem quando você escolhe o modelo. Tamanho, cor e disponibilidade são confirmados na loja.</p>
+      <p className="model-source">Escolha o modelo para ver os detalhes da peça. Confira tamanhos, cores e disponibilidade na Reserva Ink.</p>
     </div>
 </section>
     <section className="quiz-strip wrap" id="quiz" aria-labelledby="quiz-title">
@@ -101,7 +101,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <h2 id="catalog-title">Vista o <em >deboche.</em>
 </h2>
 </div>
-<p >Escolha a estampa. A gente mostra os modelos<br  />e a loja certa para cada um.</p>
+<p >Escolha sua estampa e veja os modelos disponíveis.</p>
 </div>
       <div className="catalog-controls">
 <div className="search-wrap">
@@ -139,7 +139,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
       <div className="load-more-wrap">
 <button className="button navy" id="load-more">Ver mais estampas ↓</button>
 </div>
-      <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. O valor final e a disponibilidade são os da loja parceira.</p>
+      <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. Confira o preço final e a disponibilidade na Reserva Ink.</p>
     </section>
     <section className="how-section" id="como-comprar" aria-labelledby="how-title">
 <div className="wrap">
@@ -147,10 +147,10 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <div >
 <p className="eyebrow">03 / SEM MISTÉRIO</p>
 <h2 id="how-title">A estampa é nossa.<br  />
-<em >A compra é na parceira.</em>
+<em >A compra é na Reserva Ink.</em>
 </h2>
 </div>
-<p >Você continua com a Ô bicha!<br  />O pedido segue para quem produz e entrega.</p>
+<p >A Ô bicha! cria a estampa. A Reserva Ink recebe o pedido, produz e entrega a peça.</p>
 </div>
 <div className="steps">
 <article >
@@ -161,11 +161,11 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <article >
 <span >02</span>
 <h3 >Encontre seu modelo</h3>
-<p >Compare tecido, caimento e preço. O nome da parceira aparece antes de você sair daqui.</p>
+<p >Compare tecido, caimento e preço para escolher a sua peça.</p>
 </article>
 <article >
 <span >03</span>
-<h3 >Finalize na loja</h3>
+<h3 >Finalize na Reserva Ink</h3>
 <p >O botão abre o produto escolhido. Lá você seleciona tamanho e cor, calcula o frete e paga.</p>
 </article>
 </div>
