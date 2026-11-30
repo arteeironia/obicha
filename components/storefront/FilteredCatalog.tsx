@@ -8,17 +8,14 @@ import { CatalogCards } from './CatalogCards'
 const empty = {search: '', collection: '', filterModel: ''}
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-export default function FilteredCatalog({products}: {products: Design[]}) {
-  const [filters, setFilters] = useState(empty)
+export default function FilteredCatalog({products,initialFilters}: {products: Design[]; initialFilters: typeof empty}) {
+  const [filters, setFilters] = useState(initialFilters)
+  const [ready, setReady] = useState(false)
   const collections = [...new Set(products.flatMap(product => product.collections))].sort((a,b) => a.localeCompare(b,'pt-BR'))
   const models = [...new Set(products.flatMap(product => product.variants.map(variant => modelFamily(variant.type))))]
   useEffect(() => {
+    setReady(true)
     const query = new URLSearchParams(window.location.search)
-    setFilters({
-      search: (query.get('search') || '').slice(0,120),
-      collection: query.get('collection') || '',
-      filterModel: query.get('filterModel') || '',
-    })
     const scroll = Number(query.get('scroll'))
     if (Number.isFinite(scroll) && scroll > 0) {
       const frame = requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({top:scroll,behavior:'instant'})))
@@ -53,15 +50,15 @@ export default function FilteredCatalog({products}: {products: Design[]}) {
       <div className="search-wrap">
         <label className="sr-only" htmlFor="catalog-search">Buscar estampa ou coleção</label>
         <span aria-hidden="true">⌕</span>
-        <input id="catalog-search" type="search" placeholder="Buscar estampa ou coleção" value={filters.search} maxLength={120} onChange={e=>setFilters({...filters,search:e.target.value})} />
+        <input id="catalog-search" disabled={!ready} type="search" placeholder="Buscar estampa ou coleção" value={filters.search} maxLength={120} onChange={e=>setFilters({...filters,search:e.target.value})} />
       </div>
-      <label className="select-wrap">Modelo<select value={filters.filterModel} onChange={e=>setFilters({...filters,filterModel:e.target.value})}>
+      <label className="select-wrap">Modelo<select disabled={!ready} value={filters.filterModel} onChange={e=>setFilters({...filters,filterModel:e.target.value})}>
         <option value="">Todos os modelos</option>
         {models.map(model=><option key={model} value={model}>{modelFamilies[model]}</option>)}
       </select></label>
     </div>
     <div className="collection-chips" role="group" aria-label="Filtrar por coleção">
-      {['',...collections].map(collection=><button key={collection} aria-pressed={filters.collection===collection} onClick={()=>setFilters({...filters,collection})}>{collection||'Todas as coleções'}</button>)}
+      {['',...collections].map(collection=><button key={collection} disabled={!ready} aria-pressed={filters.collection===collection} onClick={()=>setFilters({...filters,collection})}>{collection||'Todas as coleções'}</button>)}
     </div>
     <div className="results-row">
       <p aria-live="polite">{matches.length} {matches.length===1?'estampa':'estampas'}</p>
