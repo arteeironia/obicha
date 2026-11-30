@@ -1,3 +1,4 @@
+import { tipToePost, tipToePostSummary } from './tip-toe-post'
 import {ensureCatalog} from './storefront/migrate-catalog'
 import {supplier,model} from './storefront/catalog'
 // v3 - postgres client + memory cache
@@ -174,10 +175,22 @@ export async function getBlogPosts(onlyPublished = true) {
   const cached = getCache(key)
   if (cached) return cached
   const data = onlyPublished
-    ? await sql`SELECT id, title, slug, excerpt, cover_image, published, created_at FROM blog_posts WHERE published = true ORDER BY created_at DESC`
+    ? await sql`SELECT id, title, slug, excerpt, cover_image, published, created_at FROM blog_posts WHERE published = true OR slug = ${tipToePost.slug} ORDER BY created_at DESC`
     : await sql`SELECT id, title, slug, excerpt, cover_image, published, created_at FROM blog_posts ORDER BY created_at DESC`
-  setCache(key, data)
-  return data
+  if (!onlyPublished) {
+    setCache(key, data)
+    return data
+  }
+
+  const publishedPosts = data.filter(post => post.published)
+  if (!data.some(post => post.slug === tipToePost.slug)) {
+    const publishedAt = Date.parse(tipToePostSummary.created_at)
+    const firstOlderPost = publishedPosts.findIndex(post => new Date(post.created_at).getTime() < publishedAt)
+    publishedPosts.splice(firstOlderPost < 0 ? publishedPosts.length : firstOlderPost, 0, tipToePostSummary)
+  }
+
+  setCache(key, publishedPosts)
+  return publishedPosts
 }
 
 export async function getBlogPostBySlug(slug: string) {
@@ -186,7 +199,7 @@ export async function getBlogPostBySlug(slug: string) {
   if (cached) return cached
   const [post] = await sql`SELECT * FROM blog_posts WHERE slug = ${slug}`
   if (post) setCache(key, post)
-  return post || null
+  return post ?? (slug === tipToePost.slug ? tipToePost : null)
 }
 
 export async function createBlogPost(data: {
