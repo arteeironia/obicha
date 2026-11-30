@@ -32,6 +32,53 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </div>
     <section className="promotion-section wrap" id="promotion-banners" aria-label="Campanhas Ô bicha!" hidden>
 </section>
+    <section className="catalog-section wrap" id="vitrine" aria-labelledby="catalog-title">
+      <div className="section-head">
+<div >
+<p className="eyebrow">01 / AGORA, A SUA ESTAMPA</p>
+<h2 id="catalog-title">Vista o <em >deboche.</em>
+</h2>
+</div>
+<p >Escolha sua estampa e veja os modelos disponíveis.</p>
+</div>
+      <div className="catalog-controls">
+<div className="search-wrap">
+<label className="sr-only" htmlFor="search">Buscar estampa ou coleção</label>
+<span aria-hidden="true">⌕</span>
+<input type="search" id="search" placeholder="Buscar estampa ou coleção" autoComplete="off" />
+</div>
+<label className="select-wrap">Modelo<select id="model-filter">
+<option value="all">Todas as opções</option>
+<option value="cotton">Camiseta de algodão</option>
+<option value="peruvian">Algodão peruano</option>
+<option value="stonewashed">Camiseta estonada</option>
+<option value="tank">Regata</option>
+<option value="oversized">Oversized</option>
+<option value="sweatshirt">Moletom</option>
+<option value="cropped">Cropped</option>
+</select>
+</label>
+</div>
+      <div className="collection-chips" id="collection-chips" role="group" aria-label="Filtrar por coleção">{collections.map(name=>
+<button key={name} data-collection={name} aria-pressed="false">{name}</button>)}</div>
+      <div className="results-row">
+<p id="result-count" aria-live="polite" aria-atomic="true">{products.length} estampas</p>
+<button className="clear-button" id="clear-filters" hidden>Limpar filtros ×</button>
+</div>
+      <div className="product-grid" id="product-grid">
+<CatalogCards products={products}/>
+</div>
+<div className="empty-state" id="empty-state" hidden>
+<span aria-hidden="true">✦</span>
+<h3 >Esse encontro ainda não rolou.</h3>
+<p >Tente outra estampa ou remova um dos filtros.</p>
+<button className="button navy" id="empty-clear">Ver todas as estampas</button>
+</div>
+      <div className="load-more-wrap">
+<button className="button navy" id="load-more">Ver mais estampas ↓</button>
+</div>
+      <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. Confira o preço final e a disponibilidade na Reserva Ink.</p>
+    </section>
     <section className="featured-section wrap" id="featured-section" aria-labelledby="featured-title">
 <div className="section-head">
 <div >
@@ -48,7 +95,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 <div className="wrap">
       <div className="section-head">
 <div >
-<p className="eyebrow">01 / ENCONTRE SUA PEÇA</p>
+<p className="eyebrow">02 / ENCONTRE SUA PEÇA</p>
 <h2 id="models-title">Mesma estampa.<br  />
 <em >O seu jeito de usar.</em>
 </h2>
@@ -94,53 +141,6 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </div>
 <a className="button red" href="/quiz">Fazer o quiz da estampa ↗</a>
 </section>
-    <section className="catalog-section wrap" id="vitrine" aria-labelledby="catalog-title">
-      <div className="section-head">
-<div >
-<p className="eyebrow">02 / AGORA, A SUA ESTAMPA</p>
-<h2 id="catalog-title">Vista o <em >deboche.</em>
-</h2>
-</div>
-<p >Escolha sua estampa e veja os modelos disponíveis.</p>
-</div>
-      <div className="catalog-controls">
-<div className="search-wrap">
-<label className="sr-only" htmlFor="search">Buscar estampa ou coleção</label>
-<span aria-hidden="true">⌕</span>
-<input type="search" id="search" placeholder="Procure uma estampa, um ícone, um deboche…" autoComplete="off" />
-</div>
-<label className="select-wrap">Peça ou modelo<select id="model-filter">
-<option value="all">Todas as opções</option>
-<option value="cotton">Camiseta de algodão</option>
-<option value="peruvian">Algodão peruano</option>
-<option value="stonewashed">Camiseta estonada</option>
-<option value="tank">Regata</option>
-<option value="oversized">Oversized</option>
-<option value="sweatshirt">Moletom</option>
-<option value="cropped">Cropped</option>
-</select>
-</label>
-</div>
-      <div className="collection-chips" id="collection-chips" role="group" aria-label="Filtrar por coleção">{collections.map(name=>
-<button key={name} data-collection={name} aria-pressed="false">{name}</button>)}</div>
-      <div className="results-row">
-<p id="result-count" aria-live="polite" aria-atomic="true">{products.length} estampas</p>
-<button className="clear-button" id="clear-filters" hidden>Limpar filtros ×</button>
-</div>
-      <div className="product-grid" id="product-grid">
-<CatalogCards products={products}/>
-</div>
-<div className="empty-state" id="empty-state" hidden>
-<span aria-hidden="true">✦</span>
-<h3 >Esse encontro ainda não rolou.</h3>
-<p >Tente outra estampa ou remova um dos filtros.</p>
-<button className="button navy" id="empty-clear">Ver todas as estampas</button>
-</div>
-      <div className="load-more-wrap">
-<button className="button navy" id="load-more">Ver mais estampas ↓</button>
-</div>
-      <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. Confira o preço final e a disponibilidade na Reserva Ink.</p>
-    </section>
     <section className="how-section" id="como-comprar" aria-labelledby="how-title">
       <div className="wrap">
         <h2 id="how-title">Como comprar</h2>

@@ -48,14 +48,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function ProdutoPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{model?: string}> }) {
+export default async function ProdutoPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{model?: string; returnTo?: string}> }) {
   const { slug } = await params
   const product = await getProduct(slug)
   if (!product) notFound()
   if(product.slug&&product.slug!==slug)permanentRedirect('/produtos/'+encodeURIComponent(product.slug))
 
   const variants = product.variants
-  const {model} = await searchParams
+  const {model,returnTo} = await searchParams
+  let returnHref = '/produtos'
+  if (typeof returnTo === 'string' && returnTo.length <= 1500 && returnTo.startsWith('/') && !returnTo.startsWith('//')) {
+    const target = new URL(returnTo,'https://www.obicha.com.br')
+    if (target.origin === 'https://www.obicha.com.br' && (target.pathname === '/produtos' || (target.pathname === '/' && target.hash === '#vitrine'))) {
+      returnHref = target.pathname + target.search + target.hash
+    }
+  }
 
   // Do not publish missing prices as zero or infer inventory at the external checkout.
   const offers=variants.flatMap(v=>{
@@ -132,7 +139,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
 
 
       <main className="main">
-        <Link href="/produtos" className="back-link">← Todos os produtos</Link>
+        <a href={returnHref} className="back-link">← Voltar ao catálogo</a>
 
         <ProductPurchase name={product.name} image={product.image_url} description={product.description} variants={variants} initialModel={model}>
           <ShareProduct name={product.name} slug={product.slug} />

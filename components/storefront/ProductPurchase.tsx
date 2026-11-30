@@ -50,7 +50,7 @@ export default function ProductPurchase({name, image, description, variants, ini
           </figure>)}
           <a href={variant.link} target="_blank" rel="noopener noreferrer">Conferir a tabela na Reserva Ink ↗</a>
         </details>
-        <a href={variant.link} className="btn-loja">Comprar na Reserva Ink ↗</a>
+        <a href={variant.link} target="_blank" rel="noopener noreferrer" className="btn-loja">Comprar na Reserva Ink ↗</a>
         <p>Tamanho, cor e frete são definidos na Reserva Ink.</p>
         {description && <p>{description}</p>}
         {children}
