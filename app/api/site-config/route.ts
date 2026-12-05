@@ -7,7 +7,7 @@ export async function PATCH(request:NextRequest) {
  if(!sameOrigin(request))return NextResponse.json({error:'Origem inválida.'},{status:403});
  try {
  const updates=await request.json();
- if(!updates||typeof updates!=='object'||Array.isArray(updates)||Object.keys(updates).some(k=>k==='homepage_content'||k.length>100||typeof updates[k]!=='string'||updates[k].length>4000))return NextResponse.json({error:'Configurações inválidas.'},{status:422});
+ if(!updates||typeof updates!=='object'||Array.isArray(updates)||Object.keys(updates).some(k=>['homepage_content','commercial_collections_v1'].includes(k)||k.length>100||typeof updates[k]!=='string'||updates[k].length>4000))return NextResponse.json({error:'Configurações inválidas.'},{status:422});
  for(const [key,value] of Object.entries(updates))await updateSiteConfig(key,value as string);
  return NextResponse.json({ok:true});
  }catch{return NextResponse.json({error:'Não foi possível salvar.'},{status:500})}

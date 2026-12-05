@@ -1,0 +1,6 @@
+.section { margin-block: 2.5rem; }
+.track { display: grid; grid-auto-columns: min(86%, 32rem); grid-auto-flow: column; gap: 1rem; overflow-x: auto; list-style: none; padding: .25rem .25rem 1rem; margin: 0; scroll-snap-type: x proximity; }
+.track li { scroll-snap-align: start; min-width: 0; }
+.card { display: block; overflow: hidden; border: 1px solid currentColor; border-radius: .6rem; }
+.card:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.copy { padding: 1rem; overflow-wrap: anywhere; }

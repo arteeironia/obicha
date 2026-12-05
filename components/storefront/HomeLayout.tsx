@@ -1,7 +1,9 @@
 import type {Design} from '@/lib/storefront/catalog'
 import type {HomeContent} from '@/lib/storefront/content'
+import type {CommercialCollection} from '@/lib/storefront/commercial-collections'
+import {CommercialCollections} from './CommercialCollections'
 import {CatalogCards} from './CatalogCards'
-export default function HomeLayout({products,content}:{products:Design[];content:HomeContent}){
+export default function HomeLayout({products,content,commercial=[]}:{commercial?:CommercialCollection[];products:Design[];content:HomeContent}){
  const hero=products.find(p=>p.id===content.hero.productId);
  const collections=[...new Set(products.flatMap(p=>p.collections))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  return <>  <main >
@@ -32,6 +34,7 @@ export default function HomeLayout({products,content}:{products:Design[];content
 </div>
     <section className="promotion-section wrap" id="promotion-banners" aria-label="Campanhas Ô bicha!" hidden>
 </section>
+    <CommercialCollections collections={commercial}/>
     <section className="catalog-section wrap" id="vitrine" aria-labelledby="catalog-title">
       <div className="section-head">
 <div >
