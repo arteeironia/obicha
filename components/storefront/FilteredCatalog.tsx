@@ -3,6 +3,7 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import type { Design } from '@/lib/storefront/catalog'
 import { modelFamilies, modelFamily } from '@/lib/storefront/visibility'
+import { scenePath } from '@/lib/storefront/scenes'
 import { CatalogCards } from './CatalogCards'
 
 const empty = {search: '', collection: '', filterModel: ''}
@@ -28,7 +29,7 @@ export default function FilteredCatalog({products,initialFilters}: {products: De
     if (!normalize([product.name,...product.collections].join(' ')).includes(normalize(filters.search.trim()))) return []
     if (!filters.filterModel) return [product]
     const variants = product.variants.filter(variant => modelFamily(variant.type) === filters.filterModel)
-    return variants.length ? [{...product,variants,image:variants.find(variant => variant.image)?.image || product.image}] : []
+    return variants.length ? [{...product,variants,scene:scenePath(variants),image:variants.find(variant => variant.image)?.image || product.image}] : []
   })
 
   function remember(event: MouseEvent<HTMLDivElement>) {
