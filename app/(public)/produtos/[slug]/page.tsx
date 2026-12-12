@@ -7,6 +7,7 @@ import postgres from 'postgres'
 import Reviews from '@/components/reviews/Reviews'
 import ShareProduct from '@/components/ShareProduct'
 import ProductPurchase from '@/components/storefront/ProductPurchase'
+import { safeHtml } from '@/lib/safe-html'
 
 export const dynamic = 'force-dynamic'
 
@@ -63,6 +64,8 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
       returnHref = target.pathname + target.search + target.hash
     }
   }
+
+  const descriptionHtml=safeHtml(product.description)
 
   // Do not publish missing prices as zero or infer inventory at the external checkout.
   const offers=variants.flatMap(v=>{
@@ -127,6 +130,8 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
         .purchase-detail { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,5vw,3.5rem); align-items:start; max-width:1100px; margin-bottom:4rem; }
         .purchase-detail-info { display:grid; gap:1rem; justify-items:start; }
         .purchase-detail-info h1 { margin:0; font:900 clamp(1.8rem,4vw,2.6rem)/1.15 var(--font-playfair); }
+        .purchase-description { display:grid; gap:.55rem; line-height:1.6; width:100%; }
+        .purchase-description img { max-width:100%; height:auto; }
         .purchase-detail-info p { margin:0; line-height:1.6; }
         .purchase-model { display:grid; gap:.4rem; width:100%; }
         .purchase-model select { padding:.75rem; font:inherit; border:1px solid currentColor; border-radius:4px; }
@@ -139,9 +144,10 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
 
 
       <main className="main">
-        <a href={returnHref} className="back-link">← Voltar ao catálogo</a>
+        <a href={returnHref} className="back-link">{returnHref.startsWith('/quiz') ? '← Voltar ao quiz' : '← Voltar ao catálogo'}</a>
 
-        <ProductPurchase name={product.name} image={product.image_url} description={product.description} variants={variants} initialModel={model}>
+        <ProductPurchase name={product.name} image={product.image_url} variants={variants} initialModel={model}>
+          {descriptionHtml && <div className="purchase-description" dangerouslySetInnerHTML={{__html:descriptionHtml}} />}
           <ShareProduct name={product.name} slug={product.slug} />
         </ProductPurchase>
 

@@ -8,10 +8,9 @@ import { loadScript } from './scripts'
 
 type SizeCharts = Record<string, {tables: {label: string; image: string}[]}>
 
-export default function ProductPurchase({name, image, description, variants, initialModel, children}: {
+export default function ProductPurchase({name, image, variants, initialModel, children}: {
   name: string
   image: string
-  description?: string
   variants: Variant[]
   initialModel?: string
   children?: React.ReactNode
@@ -61,7 +60,6 @@ export default function ProductPurchase({name, image, description, variants, ini
         </details>
         <a href={variant.link} target="_blank" rel="noopener noreferrer" className="btn-loja">Comprar na Reserva Ink ↗</a>
         <p>Tamanho, cor e frete são definidos na Reserva Ink.</p>
-        {description && <p>{description}</p>}
         {children}
       </div>
     </div>
