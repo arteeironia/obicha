@@ -1,21 +1,22 @@
 import type { Design } from '@/lib/storefront/catalog'
+import { displayImage } from '@/lib/storefront/scenes'
 
 const currency = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'})
 
 export function CatalogCards({products}: {products: Design[]}) {
   return <>{products.map(product => {
     const singleModel = product.variants.length === 1
-    const href = singleModel ? product.variants[0].link : product.slug
+    const href = product.slug
       ? '/produtos/' + encodeURIComponent(product.slug)
       : '/?product=' + product.id
-    const external = singleModel ? {target:'_blank',rel:'noopener noreferrer'} : {};
+    const external = {};
     const prices = product.variants.map(variant => Number(variant.price.replace(/R\$\s*|\./g, '').replace(',', '.'))).filter(price => Number.isFinite(price) && price > 0)
     const price = prices.length ? (singleModel ? '' : 'A partir de ') + currency.format(Math.min(...prices)) : 'Preço na Reserva Ink'
-    const action = singleModel ? 'Comprar na Reserva Ink' : 'Ver modelos'
+    const action = 'Ver a peça'
 
     return <article className="product-card" key={product.id}>
-      <a href={href} {...external} className="product-image" aria-label={`${action}: ${product.name}`}>
-        <img src={product.image} alt={product.name} width={600} height={600} loading="lazy" />
+      <a href={href} {...external} className={'product-image'+(product.scene?' in-use':'')} aria-label={`${action}: ${product.name}`}>
+        <img src={product.scene || displayImage(product.image)} alt={product.name} width={600} height={600} loading="lazy" />
       </a>
       <div className="product-info">
         <h3><a href={href} {...external}>{product.name}</a></h3>

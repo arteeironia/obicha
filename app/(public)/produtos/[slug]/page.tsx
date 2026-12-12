@@ -59,7 +59,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
   let returnHref = '/produtos'
   if (typeof returnTo === 'string' && returnTo.length <= 1500 && returnTo.startsWith('/') && !returnTo.startsWith('//')) {
     const target = new URL(returnTo,'https://www.obicha.com.br')
-    if (target.origin === 'https://www.obicha.com.br' && (target.pathname === '/produtos' || (target.pathname === '/' && target.hash === '#vitrine'))) {
+    if (target.origin === 'https://www.obicha.com.br' && (target.pathname === '/produtos' || target.pathname === '/quiz' || (target.pathname === '/' && target.hash === '#vitrine'))) {
       returnHref = target.pathname + target.search + target.hash
     }
   }

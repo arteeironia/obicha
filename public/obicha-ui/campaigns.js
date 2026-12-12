@@ -13,7 +13,7 @@ window.mountObichaCampaigns = function(content, section) {
   section.hidden = !banners.length;
   section.innerHTML = banners.length ? `<div class="campaign-heading"><div><p class="eyebrow">TEM COISA BOA ROLANDO</p><h2>Vantagens pra você.</h2></div>${popup?'<button type="button" class="button outline" data-open-campaign>Ver promoção</button>':''}</div><div class="campaign-grid">${inline.map(b => `<article class="promotion-banner">${link(b, b.title, 'campaign-image-link').replace(esc(b.title), picture(b))}<div class="banner-caption"><strong>${esc(b.title)}</strong>${link(b,b.cta,'button campaign-cta')}</div></article>`).join('')}</div>` : '';
   // Keep the campaign section near the beginning of the page, before the product hero.
-  const hero = document.querySelector('main .hero');
+  const hero = document.querySelector('main .spot-hero') || document.querySelector('main .hero');
   if (hero) hero.before(section);
   let timer, dialog, lastFocus;
   const key = popup ? 'obicha-campaign:' + popup.id + ':' + (popup.start || '') : '';

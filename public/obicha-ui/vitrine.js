@@ -7,11 +7,28 @@ window.mountObichaVitrine = function(data) {
   const escape = str => String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storeName = () => 'Reserva Ink';
   let homeContent = data.content, disposeCampaigns;
+  let ordered = data.spotlight;
+  const firstPage = data.spotlight ? 4 : 12;
+  const displayImage = source => {
+    try {
+      const url = new URL(source);
+      if(url.hostname==='res.cloudinary.com' && url.pathname.includes('/image/upload/')) {
+        url.pathname=url.pathname.replace('/image/upload/','/image/upload/c_limit,w_680,h_800,q_auto,f_auto/');
+        return url.href;
+      }
+    } catch {}
+    return source;
+  };
+  const order = p => {
+    const i=ordered?.indexOf(p.id) ?? -1;
+    return i < 0 ? Infinity : i;
+  };
   function openAnyProduct(id) { const before={...filters};filters={search:'',model:'all',store:'all',collection:'all'};openProduct(id);filters=before; }
   function renderHomeContent(content) {
     if(!content)return;
     homeContent=content;
     const p=products.find(p=>p.id===content.hero.productId); if(!p)return;
+    if ($('hero-product')) {
     const lines=content.hero.title.split('\n');
     $('hero-title').innerHTML=lines.map((line,i)=>i===lines.length-1?`<em>${escape(line)}</em>`:escape(line)).join('<br>');
     document.querySelector('.hero-copy .intro').textContent=content.hero.description;
@@ -19,13 +36,14 @@ window.mountObichaVitrine = function(data) {
     $('hero-image').alt=`Estampa ${p.name} — imagem de referência`;
     $('hero-product').setAttribute('aria-label',`Escolher modelo de ${p.name}`);
     document.querySelector('.hero-product-caption').innerHTML=`<span>${escape(p.name)} <small>${escape(content.hero.caption)}</small></span><span aria-hidden="true">↗</span>`;
+    }
     $('featured-section').hidden=!content.featured.length;
-    $('featured-grid').innerHTML=content.featured.map(id=>products.find(p=>p.id===id)).filter(Boolean).map(p=>`<article class="featured-card"><button data-featured="${p.id}"><img src="${escape(p.image)}" alt="Estampa ${escape(p.name)}" width="600" height="600" loading="lazy"><span>${escape(p.name)} <span aria-hidden="true">↗</span></span></button></article>`).join('');
+    $('featured-grid').innerHTML=content.featured.map(id=>products.find(p=>p.id===id)).filter(Boolean).map(p=>`<article class="featured-card"><button data-featured="${p.id}"><img src="${escape(p.scene || displayImage(p.image))}" alt="Estampa ${escape(p.name)}" width="600" height="600" loading="lazy"><span>${escape(p.name)} <span aria-hidden="true">↗</span></span></button></article>`).join('');
     disposeCampaigns?.();
     disposeCampaigns=window.mountObichaCampaigns(content,$('promotion-banners'));
     if(content.preview){document.querySelector('.review-bar').textContent='PRÉVIA DO RASCUNHO · NADA FOI PUBLICADO';}
   }
-  let filters = {search:'', model:'all', store:'all', collection:'all'}, guideModel = 'cotton', visibleCount = 12;
+  let filters = {search:'', model:'all', store:'all', collection:'all'}, guideModel = 'cotton', visibleCount = firstPage;
   let activeProduct, activeType, activeStore, activeStoreFilter, lastFocus;
   function updateGuide(key) {
     guideModel = key;
@@ -40,8 +58,17 @@ window.mountObichaVitrine = function(data) {
     $('see-model').textContent = `Ver ${count} ${count===1?'estampa':'estampas'} em ${info.label.toLowerCase()} ↓`;
   }
   function render(reset=true) {
-    if(reset)visibleCount=12;
+    if(reset)visibleCount=firstPage;
     const matches = L.filterProducts(products, filters);
+    if(ordered) matches.sort((a,b)=>order(a)-order(b));
+    const catalogLink = $('catalog-all');
+    if(catalogLink) {
+      const params=new URLSearchParams();
+      if(filters.search)params.set('search',filters.search);
+      if(filters.collection!=='all')params.set('collection',filters.collection);
+      if(filters.model!=='all')params.set('filterModel',filters.model);
+      catalogLink.href='/produtos'+(params.size?'?'+params:'');
+    }
     $('result-count').textContent = `${matches.length} ${matches.length===1?'estampa':'estampas'}${filters.model!=='all'?' · '+L.MODEL_INFO[filters.model].label:''}${filters.store!=='all'?' · '+storeName(filters.store):''}${matches.length>visibleCount?' · mostrando '+visibleCount:''}`;
     $('clear-filters').hidden = !Object.entries(filters).some(([k,v]) => k==='search' ? !!v : v!=='all');
     $('empty-state').hidden = !!matches.length;
@@ -49,14 +76,15 @@ window.mountObichaVitrine = function(data) {
     $('catalog-note').textContent='Catálogo Ô bicha!. A foto é um exemplo: as opções disponíveis aparecem em cada estampa. Confira o preço final e a disponibilidade na Reserva Ink.';
     $('product-grid').innerHTML = matches.slice(0,visibleCount).map(p => {
       const vs = L.matchingVariants(p,filters), prices = vs.map(v=>L.price(v.price)).filter(v=>v!==null), minimum = prices.length?Math.min(...prices):null;
-      const selectedImage = filters.model === 'all' ? p.image : (vs.find(v=>v.image)?.image || p.image);
-      const href = vs.length === 1 ? vs[0].link : p.slug
+      const onPerson=p.scene && (filters.model==='all'||vs.some(v=>v.type===p.referenceType));
+      const selectedImage = onPerson ? p.scene : displayImage(filters.model === 'all' ? p.image : (vs.find(v=>v.image)?.image || p.image));
+      const href = p.slug
         ? '/produtos/'+encodeURIComponent(p.slug)+(filters.model==='all'?'':'?model='+encodeURIComponent(vs[0].type))
         : '/?product='+p.id;
-      const destination = vs.length === 1 ? ' target="_blank" rel="noopener noreferrer"' : '';
-      const action = vs.length === 1 ? 'Comprar na Reserva Ink' : 'Ver modelos';
+      const destination = '';
+      const action = 'Ver a peça';
       const price = minimum === null ? 'Preço na Reserva Ink' : (vs.length > 1 ? 'A partir de ' : '')+L.formatPrice(minimum);
-      return `<article class="product-card"><a href="${escape(href)}"${destination} data-product="${p.id}" data-catalog-link class="product-image" aria-label="${action}: ${escape(p.name)}"><img src="${escape(selectedImage)}" alt="${escape(p.name)}" loading="lazy" width="600" height="600"></a><div class="product-info"><h3><a href="${escape(href)}"${destination}>${escape(p.name)}</a></h3><p class="product-price">${price}<br><small>Até 6x sem juros no cartão</small></p><a class="button navy" href="${escape(href)}"${destination}>${action} ↗</a></div></article>`;
+      return `<article class="product-card"><a href="${escape(href)}"${destination} data-product="${p.id}" data-catalog-link class="product-image${onPerson?' in-use':''}" aria-label="${action}: ${escape(p.name)}"><img src="${escape(selectedImage)}" alt="${escape(p.name)}" loading="lazy" width="600" height="600"></a><div class="product-info"><h3><a href="${escape(href)}"${destination}>${escape(p.name)}</a></h3><p class="product-price">${price}<br><small>Até 6x sem juros no cartão</small></p><a class="button navy" href="${escape(href)}"${destination}>${action} ↗</a></div></article>`;
     }).join('');
     const collections = [...new Set(products.flatMap(p=>p.collections))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
     $('collection-chips').innerHTML = ['all',...collections].map(c=>`<button data-collection="${escape(c)}" aria-pressed="${filters.collection===c}">${c==='all'?'Todas as coleções':escape(c)}</button>`).join('');
@@ -78,7 +106,9 @@ window.mountObichaVitrine = function(data) {
     $('variant-options').innerHTML = types.map(t=>`<button data-type="${escape(t)}" aria-pressed="${t===activeType}">${escape(t==='Camiseta'?'Camiseta de algodão':t)}</button>`).join('');
     $('selected-title').textContent = activeType==='Camiseta'?'Camiseta de algodão':activeType;
     $('selected-description').textContent = L.detail(activeType,activeStore);
-    $('dialog-image').src = variant.image || activeProduct.image;
+    const hasScene=activeProduct.scene && activeType===activeProduct.referenceType;
+    $('dialog-image').src = hasScene ? activeProduct.scene : displayImage(variant.image || activeProduct.image);
+    $('image-expand').disabled = !hasScene;
     $('dialog-image').alt = `Estampa ${activeProduct.name}${variant.image?' no modelo '+activeType:' — imagem de referência'}`;
     $('dialog-image-note').textContent = variant.image ? `Imagem cadastrada para ${activeType.toLowerCase()}. Cores e medidas na loja.` : `Foto de referência (${activeProduct.referenceType.toLowerCase()}). Confira o modelo escolhido na loja.`;
     $('partner-options').innerHTML = variants.map(v=>`<button data-store="${L.supplier(v.link)}" aria-pressed="${L.supplier(v.link)===activeStore}">${storeName(L.supplier(v.link))} <span aria-hidden="true">${L.supplier(v.link)===activeStore?'✓':''}</span></button>`).join('');
@@ -121,6 +151,7 @@ window.mountObichaVitrine = function(data) {
   $('product-copy').addEventListener('click',()=>shareSelected(true),{signal:controller.signal});
   function closeImage(){ $('image-dialog').close(); }
   $('image-expand').addEventListener('click',()=>{
+    if($('image-expand').disabled)return;
     const source=$('dialog-image');$('image-large').src=source.src;$('image-large').alt=source.alt;$('image-original').href=source.src;
     $('image-stage').classList.remove('zoomed');$('image-zoom').setAttribute('aria-pressed','false');$('image-zoom').textContent='Zoom +';
     $('image-dialog').showModal();$('image-close').focus();
@@ -153,20 +184,25 @@ window.mountObichaVitrine = function(data) {
     const collection=e.target.closest('[data-collection]');if(collection){filters.collection=collection.dataset.collection;render();$('collection-chips').querySelector(`[data-collection="${CSS.escape(filters.collection)}"]`)?.focus();return;}
 
   },{signal:controller.signal});
+  document.addEventListener('obicha:spotlight',e=>{
+    if(!ordered)return;
+    ordered=e.detail;
+    if(!$('product-dialog').open&&!$('product-grid').contains(document.activeElement))render(false);
+  },{signal:controller.signal});
   $('guide-model').addEventListener('change',e=>updateGuide(e.target.value),{signal:controller.signal});
   $('search').addEventListener('input',e=>{filters.search=e.target.value;render();},{signal:controller.signal});
   $('model-filter').addEventListener('change',e=>{filters.model=e.target.value;render();},{signal:controller.signal});
   $('clear-filters').addEventListener('click',clear,{signal:controller.signal});$('empty-clear').addEventListener('click',clear,{signal:controller.signal});
   $('see-model').addEventListener('click',()=>{filters.model=guideModel;filters.store='all';filters.search='';filters.collection='all';$('model-filter').value=guideModel;$('search').value='';render();$('vitrine').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('model-filter').focus({preventScroll:true});},{signal:controller.signal});
   $('load-more').addEventListener('click',()=>{visibleCount+=12;render(false);},{signal:controller.signal});
-  $('hero-product').addEventListener('click',()=>openAnyProduct(homeContent.hero.productId),{signal:controller.signal});
+  $('hero-product')?.addEventListener('click',()=>openAnyProduct(homeContent.hero.productId),{signal:controller.signal});
   const query=new URLSearchParams(window.location.search);
   const collection=query.get('collection');
   const requestedModel=query.get('filterModel');
   filters.search=(query.get('search')||'').slice(0,120);
   if(collection && products.some(p=>p.collections.includes(collection)))filters.collection=collection;
   if(requestedModel && Object.hasOwn(L.MODEL_INFO,requestedModel))filters.model=requestedModel;
-  visibleCount=Math.min(Math.max(Number.parseInt(query.get('visible'),10)||12,12),Math.max(12,products.length));
+  visibleCount=Math.min(Math.max(Number.parseInt(query.get('visible'),10)||firstPage,firstPage),Math.max(firstPage,products.length));
   $('search').value=filters.search;
   $('model-filter').value=filters.model;
   updateGuide('cotton');render(false);renderHomeContent(homeContent);

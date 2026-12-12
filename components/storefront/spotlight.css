@@ -1,0 +1,101 @@
+@font-face {
+  font-family: Anton;
+  src: url('/obicha-ui/anton.ttf') format('truetype');
+  font-display: swap;
+}
+.obicha-theme .spot-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(310px,28vw,530px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid #1723332b;
+  background: #f9e6c7;
+}
+.spot-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 56%;
+  mask-image: linear-gradient(to right,transparent,#000 8%);
+}
+.spot-sereios .spot-art { width: 69%; }
+.spot-art img {width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.spot-inner { width: min(87%,1380px); margin-inline: auto; padding-block: 30px; pointer-events:none; }
+.spot-copy { width:45%; position:relative; }
+.spot-sereios .spot-copy {width:55%}
+.obicha-theme .spot-copy .spot-label {
+  color:#bb3023;
+  font-size:clamp(.75rem,1.12vw,1.1rem);
+  line-height:1.25;
+  font-weight:900;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.obicha-theme .spot-copy h1 {
+  color:#122338;
+  font: normal clamp(42px,5.4vw,92px)/1.06 Anton,Impact,sans-serif;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  transform:rotate(-2deg);
+  margin:.2em 0 .32em;
+  overflow-wrap:anywhere;
+}
+.spot-copy h1 span {display:block}
+.spot-copy h1 span+span {color:#bb3023;margin-top:.07em}
+.spot-sereios .spot-copy h1 span+span {font-size:1.21em}
+.obicha-theme .spot-phrase {font-weight:610;line-height:1.32;margin:0 0 1em;max-width:34ch}
+.obicha-theme .spot-copy .button {pointer-events:auto;padding:.66em 1.5em;border-radius:8px;min-height:42px;letter-spacing:0;text-transform:none;font:800 1.03rem var(--body)}
+.obicha-theme .spot-full {min-height:0;display:block}
+.spot-full .spot-art {position:static;display:block;width:100%;mask-image:none}
+.spot-full .spot-art img {width:100%;max-height:65vh;height:auto;object-fit:contain}
+.obicha-theme .obicha-home .catalog-section {padding-top:clamp(23px,3vw,45px)}
+.obicha-theme .product-grid .product-image {aspect-ratio:4/5;position:relative}
+.obicha-theme .product-grid .product-image img {width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.obicha-theme .product-grid .product-image:not(.in-use) img {object-fit:contain;background:#eee7d8}
+.obicha-theme .product-grid .product-card {border-radius:10px;overflow:hidden}
+.obicha-theme .obicha-home .catalog-section .section-head h2 {font-size:clamp(32px,4vw,53px)}
+.obicha-theme .store-benefits {text-align:center;background:#122338;color:#fcf8ef;font-weight:680;font-size:.85rem;padding:8px 12px}
+.obicha-theme .store-benefits > span:not(.benefit-desktop), .obicha-theme .store-benefits .benefit-desktop span {color:#f5bb54;padding-inline:9px}
+.obicha-theme .show-catalog {display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:center;margin:25px 0}
+.obicha-theme .show-catalog .button {border-radius:8px;text-transform:none;letter-spacing:0}
+@media(min-width:761px) {
+  .obicha-theme .product-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .obicha-theme .spot-hero {min-height:clamp(198px,49vw,365px)}
+  .spot-inner {width:89%;padding-block:18px}
+  .spot-sereios .spot-art {width:65%}
+  .spot-sereios .spot-art img {object-position:47% center}
+  .spot-copy {width:45%}
+  .obicha-theme .spot-copy h1 {font-size:clamp(24px,6.8vw,52px)}
+  .obicha-theme .spot-copy .spot-label {letter-spacing:.03em;font-size:clamp(.63rem,2.25vw,.85rem)}
+  .obicha-theme .spot-copy .button {font-size:.87rem;min-height:37px;padding-inline:.95em}
+  .obicha-theme .spot-phrase {font-size:.82rem}
+  .obicha-theme .product-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .obicha-theme .store-benefits {font-size:.75rem}
+  .obicha-theme .store-benefits .benefit-desktop {display:none}
+}
+
+.obicha-theme .purchase-scene {margin:0;display:grid;justify-items:start;gap:10px}
+.obicha-theme .purchase-scene img {display:block;width:100%;height:auto;border-radius:12px;max-height:700px;object-fit:contain;background:#eee7d8}
+.obicha-theme .image-expand:disabled {cursor:default}
+.obicha-theme .image-expand:disabled span {display:none}
+
+.obicha-theme .obicha-home .catalog-controls {margin-block:10px 12px}
+.obicha-theme .obicha-home .section-head {margin-bottom:15px}
+.obicha-theme .obicha-home .catalog-section .section-head {align-items:baseline;gap:4px 12px}
+.obicha-theme .collection-chips {display:flex;flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 9px;gap:7px}
+.obicha-theme .collection-chips button {border-radius:999px;flex:none;min-height:40px;font-weight:700}
+.obicha-theme .collection-chips button[aria-pressed=true] {background:#bb3023;color:white;border-color:#bb3023}
+.obicha-theme .catalog-controls .select-wrap,.obicha-theme .catalog-controls .search-wrap {border-radius:8px}
+.obicha-theme .catalog-controls .search-wrap input {border:0}
+.obicha-theme .product-info .button {border-radius:7px;font-family:var(--body);letter-spacing:0;text-transform:none}
+.obicha-theme .purchase-detail-price {display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap}
+@media(max-width:760px) {
+  .obicha-theme .obicha-home .catalog-section .section-head {display:flex;justify-content:space-between}
+  .obicha-theme .obicha-home .catalog-controls {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px}
+  .obicha-theme .obicha-home .catalog-controls .search-wrap,.obicha-theme .obicha-home .catalog-controls .select-wrap {min-width:0;padding:6px}
+  .obicha-theme .obicha-home .catalog-controls .search-wrap input,.obicha-theme .obicha-home .catalog-controls .select-wrap select {min-width:0;width:100%;font-size:.875rem}
+}

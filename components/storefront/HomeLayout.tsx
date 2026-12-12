@@ -3,11 +3,11 @@ import type {HomeContent} from '@/lib/storefront/content'
 import type {CommercialCollection} from '@/lib/storefront/commercial-collections'
 import {CommercialCollections} from './CommercialCollections'
 import {CatalogCards} from './CatalogCards'
-export default function HomeLayout({products,content,commercial=[]}:{commercial?:CommercialCollection[];products:Design[];content:HomeContent}){
+export default function HomeLayout({products,content,commercial=[],featured,spotlight}:{spotlight?:React.ReactNode;featured?:number[];commercial?:CommercialCollection[];products:Design[];content:HomeContent}){
  const hero=products.find(p=>p.id===content.hero.productId);
  const collections=[...new Set(products.flatMap(p=>p.collections))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  return <>  <main >
-    <section className="hero wrap" id="inicio" aria-labelledby="hero-title">
+    {spotlight ?? (<section className="hero wrap" id="inicio" aria-labelledby="hero-title">
       <div className="hero-copy">
 <p className="eyebrow">★ DEBOCHE, AMOR E RESISTÊNCIA</p>
 <h1 id="hero-title">{content.hero.title.split('\n').map((line,i,lines)=><span key={i}>{i===lines.length-1?<em>{line}</em>:line}{i<lines.length-1&&<br/>}</span>)}</h1>
@@ -24,25 +24,23 @@ export default function HomeLayout({products,content,commercial=[]}:{commercial?
 </div>
       <div className="hero-art">
 <span className="hero-stamp">ORGULHO<br  />SEM DATA<br  />MARCADA ★</span>
-<button className="hero-product" id="hero-product" aria-label="Escolher modelo da Abbey Road Queer">
+<button className="hero-product" id="hero-product" aria-label={hero ? "Escolher modelo de "+hero.name : "Escolher modelo"}>
 <img id="hero-image" width="600" height="600" fetchPriority="high" src={content.hero.image||hero?.image} alt={hero?.name||"Estampa Ô bicha!"} />
 <span className="hero-product-caption"><span>{hero?.name}<small>{content.hero.caption}</small></span><span aria-hidden="true">↗</span></span></button>
 <p className="hero-image-note">Imagem de referência da estampa. Veja os modelos disponíveis.</p>
 </div>
-    </section>
-    <div className="brand-ribbon" aria-hidden="true">VISTA O DEBOCHE <span >✦</span> ESPALHE O AMOR <span >✦</span> CARREGUE A RESISTÊNCIA <span >✦</span>
+    </section>)}
+    <div hidden={!!spotlight} className="brand-ribbon" aria-hidden="true">VISTA O DEBOCHE <span >✦</span> ESPALHE O AMOR <span >✦</span> CARREGUE A RESISTÊNCIA <span >✦</span>
 </div>
     <section className="promotion-section wrap" id="promotion-banners" aria-label="Campanhas Ô bicha!" hidden>
 </section>
-    <CommercialCollections collections={commercial}/>
     <section className="catalog-section wrap" id="vitrine" aria-labelledby="catalog-title">
       <div className="section-head">
 <div >
-<p className="eyebrow">01 / AGORA, A SUA ESTAMPA</p>
-<h2 id="catalog-title">Vista o <em >deboche.</em>
+<h2 id="catalog-title">Na vitrine
 </h2>
 </div>
-<p >Escolha sua estampa e veja os modelos disponíveis.</p>
+<a className="text-link" href="#modelos">Guia de peças</a>
 </div>
       <div className="catalog-controls">
 <div className="search-wrap">
@@ -69,7 +67,7 @@ export default function HomeLayout({products,content,commercial=[]}:{commercial?
 <button className="clear-button" id="clear-filters" hidden>Limpar filtros ×</button>
 </div>
       <div className="product-grid" id="product-grid">
-<CatalogCards products={products.slice(0,12)}/>
+<CatalogCards products={featured ? [...new Set([...featured.map(id=>products.find(p=>p.id===id)).filter((p):p is Design=>!!p),...products])].slice(0,4) : products.slice(0,12)}/>
 </div>
 <div className="empty-state" id="empty-state" hidden>
 <span aria-hidden="true">✦</span>
@@ -80,8 +78,10 @@ export default function HomeLayout({products,content,commercial=[]}:{commercial?
       <div className="load-more-wrap">
 <button className="button navy" id="load-more">Ver mais estampas ↓</button>
 </div>
+      <div className="show-catalog"><a className="button navy" id="catalog-all" href="/produtos">Ver catálogo completo</a><a className="text-link" href="/quiz">Qual camiseta é a sua cara? Faça o quiz</a></div>
       <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. Confira o preço final e a disponibilidade na Reserva Ink.</p>
     </section>
+    <CommercialCollections collections={commercial}/>
     <section className="featured-section wrap" id="featured-section" aria-labelledby="featured-title">
 <div className="section-head">
 <div >
@@ -91,7 +91,7 @@ export default function HomeLayout({products,content,commercial=[]}:{commercial?
 </div>
 <a className="text-link" href="#vitrine">Ver todas as estampas ↓</a>
 </div>
-<div className="featured-grid" id="featured-grid">{content.featured.map(id=>products.find(p=>p.id===id)).filter((p):p is Design=>!!p).map(p=><article className="featured-card" key={p.id}><a href={p.variants[0].link} data-featured={p.id}><img src={p.image} alt={p.name} width={600} height={600} loading="lazy"/><span>{p.name} ↗</span></a></article>)}
+<div className="featured-grid" id="featured-grid">{content.featured.map(id=>products.find(p=>p.id===id)).filter((p):p is Design=>!!p).map(p=><article className="featured-card" key={p.id}><a href={p.variants[0].link} data-featured={p.id}><img src={p.scene || p.image} alt={p.name} width={600} height={600} loading="lazy"/><span>{p.name} ↗</span></a></article>)}
 </div>
 </section>
     <section className="models-section" id="modelos" aria-labelledby="models-title">
@@ -140,7 +140,7 @@ export default function HomeLayout({products,content,commercial=[]}:{commercial?
 <p className="eyebrow">NÃO SABE POR ONDE COMEÇAR?</p>
 <h2 id="quiz-title">Qual estampa <em >tem a sua cara?</em>
 </h2>
-<p >9 perguntinhas. Zero certo ou errado. Só a sua vibe, estampada.</p>
+<p >Cinco perguntas para escolher uma camiseta pra você ou pra presente.</p>
 </div>
 <a className="button red" href="/quiz">Fazer o quiz da estampa ↗</a>
 </section>

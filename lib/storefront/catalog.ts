@@ -1,5 +1,6 @@
+import { editorialLabels, scenePath } from './scenes'
 export type Variant = { type: string; link: string; price: string; image?: string | null; active?: boolean; available?: boolean; pending_until?:string; availability_source?:'manual'|'reserva' }
-export type Design = { id: number; aliases: number[]; name: string; originalName: string; image: string; referenceType: string; slug?:string|null; collections: string[]; variants: Variant[] }
+export type Design = { id: number; aliases: number[]; name: string; originalName: string; image: string; scene?: string; referenceType: string; slug?:string|null; collections: string[]; variants: Variant[] }
 export type SourceProduct = { id: number; name: string; category?: string; price?: string; link?: string; image_url?: string | null; manual_variants?: unknown; collection_name?: string | null; collections?: { name: string }[]; catalog_group_id?: number | null; slug?:string|null; hidden?:boolean }
 export function supplier(link: string) {
   try { const u = new URL(link); if(u.protocol !== 'https:' || u.username || u.password) return null;
@@ -31,6 +32,6 @@ export function buildCatalog(source: SourceProduct[]): Design[] {
   const valid=dedupe(options.filter(v=>v.active!==false && v.available!==false && supplier(v.link)==='reserva'));
   if(!valid.length)return [];
   const reference = p.link && supplier(p.link)==='penca' ? valid[0] : null;
-  return [{id:p.id,aliases:group.map(p=>p.id),name:p.name,originalName:p.name,slug:p.slug||null,image:safeImage(reference ? reference.image : p.image_url),referenceType:reference?.type || model(p.category),collections:[...new Set(group.flatMap(p=>[...(p.collections?.map(c=>c.name)||[]),...(p.collection_name?[p.collection_name]:[])]))],variants:valid.map(v=>({...v,image:v.image?safeImage(v.image):null}))}];
+  return [{id:p.id,aliases:group.map(p=>p.id),name:p.name,originalName:p.name,slug:p.slug||null,image:safeImage(reference ? reference.image : p.image_url),scene:scenePath(valid),referenceType:reference?.type || model(p.category),collections:[...new Set([...group.flatMap(p=>[...(p.collections?.map(c=>c.name)||[]),...(p.collection_name?[p.collection_name]:[])]),...editorialLabels(valid)])],variants:valid.map(v=>({...v,image:v.image?safeImage(v.image):null}))}];
  });
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import ZoomableProductImage from '@/components/ZoomableProductImage'
+import {displayImage,scenePath} from '@/lib/storefront/scenes'
 import type { Variant } from '@/lib/storefront/catalog'
 import { loadScript } from './scripts'
 
@@ -16,9 +17,11 @@ export default function ProductPurchase({name, image, description, variants, ini
   children?: React.ReactNode
 }) {
   const [selected, setSelected] = useState(() => Math.max(0, variants.findIndex(option => option.type === initialModel)))
+  const [openSizes,setOpenSizes]=useState(false)
   const [charts, setCharts] = useState<SizeCharts>({})
   useEffect(() => {
     let active = true
+    if(window.location.hash==='#medidas'){setOpenSizes(true);requestAnimationFrame(()=>document.getElementById('medidas')?.scrollIntoView())}
     loadScript('/obicha-ui/sizes.js').then(() => {
       if (active) setCharts((window as Window & {OBICHA_SIZES?: SizeCharts}).OBICHA_SIZES ?? {})
     }).catch(() => {})
@@ -26,15 +29,21 @@ export default function ProductPurchase({name, image, description, variants, ini
   }, [])
 
   const variant = variants[selected]
+  const scene = scenePath([variant])
+  const [showGarment,setShowGarment]=useState(false)
+  const photo = scene && !showGarment ? scene : displayImage(variant.image || image)
   const tables = charts[variant.type]?.tables
   return (
     <div className="product-detail purchase-detail">
-      <ZoomableProductImage src={variant.image || image} alt={`${name} · ${variant.type}`} square={false} />
+      <figure className="purchase-scene">
+        <img src={photo} alt={`${name} · ${variant.type}`} width={600} height={750} />
+        {scene && <button className="text-link" type="button" onClick={()=>setShowGarment(!showGarment)}>{showGarment?'Ver em uso':'Ver peça inteira'}</button>}
+      </figure>
       <div className="purchase-detail-info">
         <h1>{name}</h1>
         {variants.length > 1 ? <label className="purchase-model">
           Modelo
-          <select value={selected} onChange={event => setSelected(Number(event.target.value))}>
+          <select value={selected} onChange={event => {setSelected(Number(event.target.value));setShowGarment(false)}}>
             {variants.map((option, index) => <option key={option.link} value={index}>{option.type}</option>)}
           </select>
         </label> : <p>{variant.type}</p>}
@@ -42,7 +51,7 @@ export default function ProductPurchase({name, image, description, variants, ini
           <strong>{variant.price ? 'R$ ' + variant.price.replace(/^\s*R\$\s*/, '') : 'Preço na Reserva Ink'}</strong>
           <span>Até 6x sem juros no cartão</span>
         </div>
-        <details key={variant.link} className="size-guide">
+        <details id="medidas" open={openSizes} onToggle={e=>setOpenSizes(e.currentTarget.open)} key={variant.link} className="size-guide">
           <summary>Ver medidas</summary>
           {tables?.map(table => <figure key={table.image}>
             <figcaption>{table.label}</figcaption>
