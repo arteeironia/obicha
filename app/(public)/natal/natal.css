@@ -24,7 +24,7 @@
 .noel .n-jump a:hover{color:var(--red);text-decoration:underline}
 .noel .n-row,.noel .n-help{padding-block:48px;border-top:1px solid var(--line)}
 .noel .n-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.noel .n-row:last-of-type{margin-bottom:20px}
+.noel .n-row .product-card{border-radius:10px;overflow:hidden}
 .noel #contatinho{grid-template-columns:repeat(3,minmax(0,1fr))}
 .noel .n-row header{padding:16px 10px 0 0}
 .noel .n-row header p:last-child{margin-top:18px}

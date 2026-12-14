@@ -10,7 +10,7 @@ const groups=[
 const steps=[
  ['Escolha as peças','“Quero essa” abre a peça na Reserva Ink em outra aba. Volte aqui pra escolher a próxima.'],
  ['Acerte no tamanho','Confira a tabela de medidas, escolha cor e tamanho e adicione ao carrinho.'],
- ['Confira o benefício','Abra “Ver cupons disponíveis” na página do produto. Confira se NATAL Ô BICHA! foi aplicado ao total antes de pagar.'],
+ ['Confira o benefício','Abra “Ver cupons disponíveis” na página do produto. Copie NATAL Ô BICHA! e confirme o desconto no carrinho antes de pagar.'],
  ['Calcule a entrega','A produção sob demanda leva de 2 a 5 dias úteis. Some o prazo de envio para o seu CEP.']
 ]
 export default function Natal(){
@@ -26,14 +26,14 @@ export default function Natal(){
   </section>
   <section id="desconto" className="n-band"><div className="wrap">
    {active?<><div><p className="eyebrow">★ NATAL Ô BICHA! · ATÉ 23/12/2026</p><h2>Desconto progressivo</h2>
-   <p>Sem código pra digitar. Abra <b>“Ver cupons disponíveis”</b> na peça e confira o benefício no carrinho.</p></div>
+   <p>Na peça, abra <b>“Ver cupons disponíveis”</b>. Copie NATAL Ô BICHA! e confira o desconto no carrinho.</p></div>
    <ol>{[20,35,50,70].map((v,i)=><li key={v}>{i+2} peças<strong>R$ {v} OFF</strong></li>)}</ol></>:<p>O desconto de Natal terminou em 23/12/2026.</p>}
   </div></section>
   <nav className="wrap n-jump" aria-label="Curadorias de Natal">{groups.map(g=><a key={g.id} href={'#'+g.id}>{g.name}</a>)}</nav>
   {groups.map((g,i)=><section className="wrap n-row" key={g.id} id={g.id}>
     <header><p className="eyebrow">✦ Curadoria 0{i+1}</p><h2>{g.name}</h2><p>{g.intro}</p></header>
     {g.items.map(p=><article className="product-card" key={p.id}>
-     <div className="look-frame" data-other={p.mock} data-name={p.name}>
+     <div className="look-frame" data-checked="yes" data-other={p.mock} data-name={p.name}>
       <a className="product-image in-use" href={p.link} target="_blank" rel="noopener noreferrer"><img loading="lazy" src={'/obicha-ui/looks/'+p.id+'.webp'} alt={p.kind+' '+p.name}/></a>
       <button className="look-arrow" aria-label={'Imagem anterior de '+p.name}>‹</button><button className="look-arrow" aria-label={'Próxima imagem de '+p.name}>›</button>
      </div>
@@ -45,7 +45,7 @@ export default function Natal(){
   <section id="como" className="wrap n-help"><h2>Como funciona, sem enrolação</h2>
     <ol>{steps.map(([title,desc],i)=>!active&&i===2?null:<li key={title}><h3>{title}</h3><p>{desc}</p></li>)}</ol>
     <h2>Perguntas de quem já foi enganado por promoção</h2>
-    {active&&<details><summary>Preciso digitar um código?</summary>Não. Procure NATAL Ô BICHA! em “Ver cupons disponíveis”. Misture as curadorias a partir de duas peças e confira o total no carrinho. Só vale um cupom por compra.</details>}
+    {active&&<details><summary>Como uso o cupom?</summary>Copie NATAL Ô BICHA! em “Ver cupons disponíveis” e use o cupom na compra. Misture as curadorias a partir de duas peças e confira o total no carrinho. Só vale um cupom por compra.</details>}
     <details><summary>Chega antes do Natal?</summary>Depende do CEP e da produção. Confira a previsão na Reserva Ink antes de pagar. A data da promoção não garante a entrega até o Natal.</details>
     <details><summary>E se eu errar o tamanho?</summary>A primeira troca é grátis, conforme a <a href="https://lojareservaink.obicha.com.br/obichacamisetas/exchanges_and_returns">política de trocas da loja</a>.</details>
     <details><summary>Posso parcelar?</summary>Sim, em até 6x sem juros no cartão.</details>
