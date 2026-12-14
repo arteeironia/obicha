@@ -10,7 +10,7 @@ const groups=[
 const steps=[
  ['Escolha as peças','“Quero essa” abre a peça na Reserva Ink em outra aba. Volte aqui pra escolher a próxima.'],
  ['Acerte no tamanho','Confira a tabela de medidas, escolha cor e tamanho e adicione ao carrinho.'],
- ['Confira o benefício','Abra “Ver cupons disponíveis” na página do produto. Copie NATAL Ô BICHA! e confirme o desconto no carrinho antes de pagar.'],
+ ['Confira o benefício','O desconto entra automaticamente no carrinho da Reserva Ink. Confira o total antes de pagar.'],
  ['Calcule a entrega','A produção sob demanda leva de 2 a 5 dias úteis. Some o prazo de envio para o seu CEP.']
 ]
 export default function Natal(){
@@ -26,8 +26,8 @@ export default function Natal(){
   </section>
   <section id="desconto" className="n-band"><div className="wrap">
    {active?<><div><p className="eyebrow">★ NATAL Ô BICHA! · ATÉ 23/12/2026</p><h2>Desconto progressivo</h2>
-   <p>Na peça, abra <b>“Ver cupons disponíveis”</b>. Copie NATAL Ô BICHA! e confira o desconto no carrinho.</p></div>
-   <ol>{[20,35,50,70].map((v,i)=><li key={v}>{i+2} peças<strong>R$ {v} OFF</strong></li>)}</ol></>:<p>O desconto de Natal terminou em 23/12/2026.</p>}
+   <p>Adicione pelo menos duas peças elegíveis ao carrinho da Reserva Ink. O desconto entra <b>automaticamente</b>, sem digitar cupom.</p></div>
+   <ol>{[20,35,50,70].map((v,i)=><li key={v}>{i===3?'5 ou mais peças':`${i+2} peças`}<strong>R$ {v} OFF</strong></li>)}</ol></>:<p>O desconto de Natal terminou em 23/12/2026.</p>}
   </div></section>
   <nav className="wrap n-jump" aria-label="Curadorias de Natal">{groups.map(g=><a key={g.id} href={'#'+g.id}>{g.name}</a>)}</nav>
   {groups.map((g,i)=><section className="wrap n-row" key={g.id} id={g.id}>
@@ -45,7 +45,7 @@ export default function Natal(){
   <section id="como" className="wrap n-help"><h2>Como funciona, sem enrolação</h2>
     <ol>{steps.map(([title,desc],i)=>!active&&i===2?null:<li key={title}><h3>{title}</h3><p>{desc}</p></li>)}</ol>
     <h2>Perguntas de quem já foi enganado por promoção</h2>
-    {active&&<details><summary>Como uso o cupom?</summary>Copie NATAL Ô BICHA! em “Ver cupons disponíveis” e use o cupom na compra. Misture as curadorias a partir de duas peças e confira o total no carrinho. Só vale um cupom por compra.</details>}
+    {active&&<details><summary>Preciso de cupom?</summary>Não. O desconto entra automaticamente a partir de duas peças elegíveis. Pode misturar as curadorias e conferir o total no carrinho.</details>}
     <details><summary>Chega antes do Natal?</summary>Depende do CEP e da produção. Confira a previsão na Reserva Ink antes de pagar. A data da promoção não garante a entrega até o Natal.</details>
     <details><summary>E se eu errar o tamanho?</summary>A primeira troca é grátis, conforme a <a href="https://lojareservaink.obicha.com.br/obichacamisetas/exchanges_and_returns">política de trocas da loja</a>.</details>
     <details><summary>Posso parcelar?</summary>Sim, em até 6x sem juros no cartão.</details>
