@@ -4,11 +4,13 @@ import {usePathname} from 'next/navigation'
 import {useEffect,useRef,useState} from 'react'
 import './storefront.css'
 import './spotlight.css'
+import {bindCardGallery} from './card-gallery'
 export const socialDefaults:Record<string,string>={instagram_url:'https://www.instagram.com/obicha_camisetas/',tiktok_url:'https://www.tiktok.com/@obicha_camisetas',pinterest_url:'https://br.pinterest.com/Obicha_camisetas/',whatsapp_url:'https://wa.me/5519989254769'}
 const universe=[['/#missao','Missão'],['/#redes','Redes sociais'],['/blog','Blog'],['/respira','Respira'],['/parcerias','Parcerias'],['/projeto-social','Projeto social'],['/#como-comprar','Como comprar']];
 export function socialUrl(config:Record<string,string>,key:string){const value=config[key] || socialDefaults[key];try{return new URL(value).protocol==='https:'?value:socialDefaults[key]}catch{return socialDefaults[key]}}
 export default function PublicShell({children,config,collections=[]}:{children:React.ReactNode;config:Record<string,string>;collections?:{name:string;slug:string}[]}){
  const pathname=usePathname();const [open,setOpen]=useState(false);const menu=useRef<HTMLDetailsElement>(null);
+ useEffect(bindCardGallery,[])
  useEffect(()=>{setOpen(false);if(menu.current)menu.current.open=false;},[pathname]);
  useEffect(()=>{function close(e:KeyboardEvent){if(e.key==='Escape'){setOpen(false);if(menu.current)menu.current.open=false;}}document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[]);
  const collectionLinks=collections.map(c=>['/colecao/'+encodeURIComponent(c.slug),c.name]);

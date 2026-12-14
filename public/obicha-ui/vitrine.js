@@ -84,7 +84,9 @@ window.mountObichaVitrine = function(data) {
       const destination = '';
       const action = 'Ver a peça';
       const price = minimum === null ? 'Preço na Reserva Ink' : (vs.length > 1 ? 'A partir de ' : '')+L.formatPrice(minimum);
-      return `<article class="product-card"><a href="${escape(href)}"${destination} data-product="${p.id}" data-catalog-link class="product-image${onPerson?' in-use':''}" aria-label="${action}: ${escape(p.name)}"><img src="${escape(selectedImage)}" alt="${escape(p.name)}" loading="lazy" width="600" height="600"></a><div class="product-info"><h3><a href="${escape(href)}"${destination}>${escape(p.name)}</a></h3><p class="product-price">${price}<br><small>Até 6x sem juros no cartão</small></p><a class="button navy" href="${escape(href)}"${destination}>${action} ↗</a></div></article>`;
+      const other=onPerson?displayImage(vs[0]?.image||p.image):p.scene;
+      const arrows=other?'<button type="button" class="look-arrow" aria-label="Imagem anterior">‹</button><button type="button" class="look-arrow" aria-label="Próxima imagem">›</button>':'';
+      return `<article class="product-card"><div class="look-frame" data-name="${escape(p.name)}" ${other?'data-other="'+escape(other)+'"':''}><a href="${escape(href)}"${destination} data-product="${p.id}" data-catalog-link class="product-image${onPerson?' in-use':''}" aria-label="${action}: ${escape(p.name)}"><img src="${escape(selectedImage)}" alt="${escape(p.name)}" loading="lazy" width="600" height="600"></a>${arrows}</div><div class="product-info"><h3><a href="${escape(href)}"${destination}>${escape(p.name)}</a></h3><p class="product-price">${price}<br><small>Até 6x sem juros no cartão</small></p><a class="button navy" href="${escape(href)}"${destination}>${action} ↗</a></div></article>`;
     }).join('');
     const collections = [...new Set(products.flatMap(p=>p.collections))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
     $('collection-chips').innerHTML = ['all',...collections].map(c=>`<button data-collection="${escape(c)}" aria-pressed="${filters.collection===c}">${c==='all'?'Todas as coleções':escape(c)}</button>`).join('');

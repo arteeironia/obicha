@@ -15,9 +15,12 @@ export function CatalogCards({products}: {products: Design[]}) {
     const action = 'Ver a peça'
 
     return <article className="product-card" key={product.id}>
+      <div className="look-frame" data-name={product.name} data-other={product.scene?displayImage(product.variants[0]?.image||product.image):undefined}>
       <a href={href} {...external} className={'product-image'+(product.scene?' in-use':'')} aria-label={`${action}: ${product.name}`}>
         <img src={product.scene || displayImage(product.image)} alt={product.name} width={600} height={600} loading="lazy" />
       </a>
+      {product.scene&&<><button type="button" className="look-arrow" aria-label="Imagem anterior">‹</button><button type="button" className="look-arrow" aria-label="Próxima imagem">›</button></>}
+      </div>
       <div className="product-info">
         <h3><a href={href} {...external}>{product.name}</a></h3>
         <p className="product-price">{price}<br /><small>Até 6x sem juros no cartão</small></p>

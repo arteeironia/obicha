@@ -99,3 +99,18 @@
   .obicha-theme .obicha-home .catalog-controls .search-wrap,.obicha-theme .obicha-home .catalog-controls .select-wrap {min-width:0;padding:6px}
   .obicha-theme .obicha-home .catalog-controls .search-wrap input,.obicha-theme .obicha-home .catalog-controls .select-wrap select {min-width:0;width:100%;font-size:.875rem}
 }
+
+.obicha-theme .look-frame{position:relative;width:100%;touch-action:pan-y pinch-zoom}
+.obicha-theme .color-gallery{margin:0;min-width:0;width:100%;justify-items:center;align-content:start;text-align:center;gap:8px}
+.obicha-theme .color-gallery .look-frame img{width:100%;height:auto;aspect-ratio:4/5;max-height:min(66vh,680px);object-fit:contain;background:#eee7d8}
+.obicha-theme .look-frame .look-arrow{position:absolute;top:50%;left:5px;transform:translateY(-50%);display:grid;place-items:center;padding:0 0 3px;width:36px;height:40px;border:1px solid #182c4329;background:#fffaf0ed;color:#14283f;border-radius:50%;font:30px/1 Arial;cursor:pointer;box-shadow:0 2px 6px #14283f20;z-index:2}
+.obicha-theme .look-frame .look-arrow:last-of-type{left:auto;right:5px}
+.obicha-theme .look-frame .look-arrow:hover{color:white;background:#14283f}
+.obicha-theme .color-gallery figcaption{font-size:14px;font-weight:700}
+.obicha-theme .look-palette{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px}
+.obicha-theme .look-palette strong{margin-right:8px}
+.obicha-theme .look-palette button{border:none;background:none;padding:7px;cursor:pointer}
+.obicha-theme .look-palette span{display:block;width:27px;height:27px;border:1px solid #0003;border-radius:50%}
+.obicha-theme .look-palette button[aria-pressed=true] span{outline:2px solid #14283f;outline-offset:3px}
+.obicha-theme .product-grid .look-frame .product-image:not(.in-use) img{object-fit:contain}
+@media(max-width:600px){.obicha-theme .product-card .look-arrow{top:auto;bottom:5px;transform:none;width:34px;height:34px}}

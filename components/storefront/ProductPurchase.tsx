@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import ZoomableProductImage from '@/components/ZoomableProductImage'
+import ColorGallery from './ColorGallery'
 import {displayImage,scenePath} from '@/lib/storefront/scenes'
 import type { Variant } from '@/lib/storefront/catalog'
 import { loadScript } from './scripts'
@@ -29,20 +30,15 @@ export default function ProductPurchase({name, image, variants, initialModel, ch
 
   const variant = variants[selected]
   const scene = scenePath([variant])
-  const [showGarment,setShowGarment]=useState(false)
-  const photo = scene && !showGarment ? scene : displayImage(variant.image || image)
   const tables = charts[variant.type]?.tables
   return (
     <div className="product-detail purchase-detail">
-      <figure className="purchase-scene">
-        <img src={photo} alt={`${name} · ${variant.type}`} width={600} height={750} />
-        {scene && <button className="text-link" type="button" onClick={()=>setShowGarment(!showGarment)}>{showGarment?'Ver em uso':'Ver peça inteira'}</button>}
-      </figure>
+      <ColorGallery key={variant.link} link={variant.link} scene={scene} garment={displayImage(variant.image || image)} name={name+' · '+variant.type}/>
       <div className="purchase-detail-info">
         <h1>{name}</h1>
         {variants.length > 1 ? <label className="purchase-model">
           Modelo
-          <select value={selected} onChange={event => {setSelected(Number(event.target.value));setShowGarment(false)}}>
+          <select value={selected} onChange={event => {setSelected(Number(event.target.value))}}>
             {variants.map((option, index) => <option key={option.link} value={index}>{option.type}</option>)}
           </select>
         </label> : <p>{variant.type}</p>}
