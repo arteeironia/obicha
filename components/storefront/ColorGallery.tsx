@@ -32,7 +32,6 @@ export default function ColorGallery({link,scene,garment,name}:{link:string;scen
     </div>
     <figcaption aria-live="polite">{current.name} · {index+1} de {slides.length}</figcaption>
     {colors.length>0&&<div className="look-palette">
-      <strong>{colors.length===1?'1 cor':colors.length+' cores'}</strong>
       {colors.map((c,i)=><button key={c.name} type="button" title={c.name} aria-label={'Ver cor '+c.name} aria-pressed={index===i+offset} onClick={()=>setIndex(i+offset)}><span style={{backgroundColor:c.hex}}/></button>)}
     </div>}
     {colors.length>0&&<small>Escolha a cor e confirme a disponibilidade do seu tamanho na Reserva Ink.</small>}
