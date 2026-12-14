@@ -14,7 +14,7 @@ export default function PublicShell({children,config,collections=[]}:{children:R
  useEffect(()=>{setOpen(false);if(menu.current)menu.current.open=false;},[pathname]);
  useEffect(()=>{function close(e:KeyboardEvent){if(e.key==='Escape'){setOpen(false);if(menu.current)menu.current.open=false;}}document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[]);
  const collectionLinks=collections.map(c=>['/colecao/'+encodeURIComponent(c.slug),c.name]);
- const links=[['/','Início'],['/produtos','Catálogo'],['/quiz','Quiz']];
+ const links=[['/','Início'],['/natal','Natal'],['/produtos','Catálogo'],['/quiz','Quiz']];
  function close(){setOpen(false);if(menu.current)menu.current.open=false;}
  return <div className="obicha-theme"><a className="skip" href="#conteudo">Ir para o conteúdo</a><div className="store-benefits"><span className="benefit-desktop">Estampas autorais <span aria-hidden="true">✦</span></span> Até 6x sem juros <span aria-hidden="true">✦</span> Produção sob demanda</div><header className="header">
  <Link className="brand" href="/" aria-label="Ô bicha! — início"><img src="/Logo_-_O_Bicha.png" alt="Ô bicha!" width={150} height={100}/></Link>

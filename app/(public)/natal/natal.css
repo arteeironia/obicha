@@ -1,0 +1,68 @@
+.obicha-theme .noel{font:16px/1.5 var(--body);color:var(--navy);background:var(--cream)}
+.noel,.noel [id]{scroll-margin-top:105px}
+.obicha-theme .noel :is(h1,h2){font:900 clamp(32px,3.1vw,54px)/1.08 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.obicha-theme .noel h1{font-size:clamp(35px,4.35vw,70px)}
+.noel h1 em,.noel .n-row h2{color:var(--red)}
+.noel .n-top{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding-block:clamp(46px,5vw,88px)}
+.noel .n-top p:not(.eyebrow){max-width:445px;margin:22px 0;line-height:1.55}
+.noel .text-link{margin-left:20px;display:inline-block;font-size:14px}
+.noel .n-photos{display:grid;grid-template-columns:repeat(3,1fr);padding-inline:2%}
+.noel .n-photos a{background:#fffcf5;padding:7px 7px 13px;box-shadow:0 6px 17px #342a2030;transform:rotate(-6deg);text-align:center;font:italic 700 clamp(13px,1.24vw,21px)/1.35 var(--serif);transition:transform .2s}
+.noel .n-photos a:nth-child(2){transform:translateY(-9%);z-index:1}
+.noel .n-photos a:last-child{transform:rotate(6deg)}
+.noel .n-photos a:is(:hover,:focus-visible){transform:translateY(-12%);z-index:2;color:var(--red)}
+.noel .n-photos img{display:block;width:100%;aspect-ratio: .62;object-fit:cover;object-position:center 32%;margin-bottom:9px}
+.noel .n-band{background:var(--navy);color:var(--cream);padding-block:30px}
+.noel .n-band .wrap{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center}
+.obicha-theme .noel .n-band h2{font-size:clamp(27px,2.3vw,38px);color:inherit}
+.noel .n-band p{margin:9px 0 0;font-size:14px}
+.obicha-theme .noel .n-band .eyebrow{margin:0 0 6px;color:#f5bb54}
+.noel ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.noel .n-band li{border-left:1px dashed #ffffff70;text-align:center;font-weight:600;font-size:14px}
+.noel .n-band strong{display:block;font:400 clamp(23px,2.6vw,42px)/1.25 var(--display);color:#f5bb54}
+.noel .n-jump{display:flex;justify-content:center;gap:4vw;padding:24px 0;font-weight:700;font-size:14px}
+.noel .n-jump a:hover{color:var(--red);text-decoration:underline}
+.noel .n-row,.noel .n-help{padding-block:48px;border-top:1px solid var(--line)}
+.noel .n-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.noel .n-row:last-of-type{margin-bottom:20px}
+.noel #contatinho{grid-template-columns:repeat(3,minmax(0,1fr))}
+.noel .n-row header{padding:16px 10px 0 0}
+.noel .n-row header p:last-child{margin-top:18px}
+.noel .product-image img{aspect-ratio:4/5}
+.noel .product-image:not(.in-use) img{object-fit:contain}
+.noel .product-info p:not(.product-price){font-size:14px;margin:0 0 18px}
+.noel .product-info .product-price{margin-top:auto}
+.noel .n-help ol{gap:28px;counter-reset:steps;margin:32px 0 58px}
+.noel .n-help li{counter-increment:steps;font-size:15px}
+.noel .n-help li:before{content:'0' counter(steps);color:var(--red);font:36px var(--display)}
+.noel .n-help h3{font:700 21px var(--serif);margin:4px 0 10px}
+.noel .n-help details{padding:18px 0;border-bottom:1px solid var(--line)}
+.noel .n-help summary{cursor:pointer;font-weight:700}
+.noel details[open] summary{color:var(--red);margin-bottom:10px}
+.noel details a{text-decoration:underline}
+.noel .n-end{padding:48px 0;background:var(--paper);text-align:center}
+.noel .n-end h2{margin-bottom:14px}
+.noel .n-end .button{margin-top:20px}
+@media(max-width:1000px){
+.noel .n-row,.noel #contatinho{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.noel .n-row header{grid-column:1/-1;padding-top:0}
+.noel .n-band .wrap{grid-template-columns:1fr;gap:20px}
+.noel .n-band li:first-child{border:0}
+.noel .n-help ol{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+.noel .n-top{display:flex;flex-direction:column;align-items:stretch;padding:30px 0 40px;gap:44px}
+.obicha-theme .noel h1{font-size:clamp(30px,8.35vw,53px)}
+.noel .n-photos{max-width:480px;margin:auto}
+.noel .n-photos a{font-size:clamp(11px,3vw,15px);padding:4px 4px 9px}
+.noel .n-photos img{aspect-ratio:.74}
+.noel .n-band li,.noel .n-jump{font-size:12px}
+.noel .n-band strong{font-size:clamp(19px,5.7vw,28px)}
+.noel .n-row,.noel #contatinho{grid-template-columns:1fr 1fr;gap:18px 10px;padding-block:26px}
+.noel .n-row header p:last-child{margin-top:9px}
+.noel .n-row article:last-child:nth-child(even){grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.noel .product-info p:not(.product-price){font-size:13px;margin-bottom:12px}
+.noel .product-info .button{padding-inline:5px}
+.noel .n-help ol{grid-template-columns:1fr;gap:14px;margin:18px 0 36px}
+.noel .text-link{margin-left:10px;font-size:13px}
+}

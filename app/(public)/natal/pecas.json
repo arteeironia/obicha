@@ -1,0 +1,82 @@
+[
+  {
+    "id": 214,
+    "name": "Sereio Encantador",
+    "pitch": "Barbudo, peludo e confortável no próprio corpo. O encanto está em ser quem você é.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/sereio-encantador",
+    "mock": "/obicha-ui/natal/03.webp"
+  },
+  {
+    "id": 128,
+    "name": "Madonna Like a Virgin Playmobil",
+    "pitch": "A Rainha do Pop de noiva rebelde, em versão colecionável.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/madonna-like-a-virgin-playmobil-a-rainha-do-pop-colecao-o-bicha",
+    "mock": "/obicha-ui/natal/04.webp"
+  },
+  {
+    "id": 105,
+    "name": "Ursinho CLT",
+    "pitch": "Pra quem sobrevive à escala 6x1 movido a café e deboche. Você conhece um.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/ursinho-clt",
+    "mock": "/obicha-ui/natal/05.webp"
+  },
+  {
+    "id": 57,
+    "name": "Brusinha de Treinar",
+    "pitch": "O unicórnio que ninguém esperava na academia e que levanta mais que todo mundo.",
+    "kind": "Regata",
+    "price": "99,99",
+    "installment": "16,67",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/brusinha-de-treinar-lgbt-academia-unicornio-humor-o-bicha",
+    "mock": "/obicha-ui/natal/06.webp"
+  },
+  {
+    "id": 215,
+    "name": "Sereio Maromba",
+    "pitch": "Projeto verão? Querido, o verão dele dura o ano inteiro. Treino de pernas, hoje não.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/sereio-maromba",
+    "mock": "/obicha-ui/natal/07.webp"
+  },
+  {
+    "id": 102,
+    "name": "He-Mona",
+    "pitch": "Pelos poderes de Grayskull e do glitter. O herói dos anos 80 do jeito que ele sempre quis ser.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/he-mona-estampa-drag-queen-e-nostalgia-pop-o-bicha",
+    "mock": "/obicha-ui/natal/08.webp"
+  },
+  {
+    "id": 208,
+    "name": "Sereio de Martini",
+    "pitch": "Nem todo sereio enfrenta tempestade. Alguns tomam martini na banheira e chamam você.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/camiseta-sereio-de-martini",
+    "mock": "/obicha-ui/natal/09.webp"
+  },
+  {
+    "id": 96,
+    "name": "Lunch Pop a Skyscraper",
+    "pitch": "Amy, Madonna, Cher, Gaga, Beyoncé, Britney e Rihanna numa viga a 260 metros. Diva não tem vertigem.",
+    "kind": "Camiseta",
+    "price": "114,90",
+    "installment": "19,15",
+    "link": "https://lojareservaink.obicha.com.br/obichacamisetas/product/lunch-pop-a-skyscraper-pop-culture-divas-gay-lgbt-humor-o-bicha-c7b7747a-38a8-45e8-9fba-64e97be551c8",
+    "mock": "/obicha-ui/natal/10.webp"
+  }
+]
