@@ -12,7 +12,7 @@ export function CatalogCards({products}: {products: Design[]}) {
     const external = {};
     const prices = product.variants.map(variant => Number(variant.price.replace(/R\$\s*|\./g, '').replace(',', '.'))).filter(price => Number.isFinite(price) && price > 0)
     const price = prices.length ? (singleModel ? '' : 'A partir de ') + currency.format(Math.min(...prices)) : 'Preço na Reserva Ink'
-    const action = 'Ver a peça'
+    const action = 'Dá um close!'
 
     return <article className="product-card" key={product.id}>
       <div className="look-frame" data-name={product.name} data-link={product.variants[0]?.link} data-other={product.scene?displayImage(product.variants[0]?.image||product.image):undefined}>

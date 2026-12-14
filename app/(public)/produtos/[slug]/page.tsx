@@ -144,7 +144,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
 
 
       <main className="main">
-        <a href={returnHref} className="back-link">{returnHref.startsWith('/quiz') ? '← Voltar ao quiz' : '← Voltar ao catálogo'}</a>
+        <a href={returnHref} className="back-link">{returnHref.startsWith('/quiz') ? '← Voltar ao quiz' : '← Bora ver mais'}</a>
 
         <ProductPurchase name={product.name} image={product.image_url} variants={variants} initialModel={model}>
           {descriptionHtml && <div className="purchase-description" dangerouslySetInnerHTML={{__html:descriptionHtml}} />}
@@ -155,7 +155,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
 
         {relatedProducts.length > 0 && (
           <div style={{ maxWidth: 1100 }}>
-            <p style={{ fontFamily: 'var(--font-bebas)', fontSize: '.85rem', letterSpacing: '3px', color: 'var(--gold)', marginBottom: '1.5rem' }}>VOCÊ TAMBÉM PODE GOSTAR</p>
+            <p style={{ fontFamily: 'var(--font-bebas)', fontSize: '.85rem', letterSpacing: '3px', color: 'var(--gold)', marginBottom: '1.5rem' }}>Já que você tá aqui...</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '1.5rem' }}>
               {relatedProducts.map(p => (
                 <Link key={p.id} href={`/produtos/${p.slug}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>

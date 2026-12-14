@@ -114,3 +114,5 @@
 @media(max-width:600px){.obicha-theme .product-card .look-arrow{top:auto;bottom:5px;transform:none;width:34px;height:34px}}
 .obicha-theme .look-frame:is([aria-busy=true],[data-failed])::after{content:'Carregando…';position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#fffaf0;color:#14283f;padding:5px 9px;border-radius:8px;font-size:12px;pointer-events:none}
 .obicha-theme .look-frame[data-failed]::after{content:'Foto indisponível'}
+.obicha-theme .size-guide summary{font-size:14px;line-height:1.4;white-space:normal;text-transform:none}
+.obicha-theme .size-guide summary small{display:block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:4px}

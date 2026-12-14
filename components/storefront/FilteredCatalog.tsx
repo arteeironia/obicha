@@ -65,6 +65,6 @@ export default function FilteredCatalog({products,initialFilters}: {products: De
       <p aria-live="polite">{matches.length} {matches.length===1?'estampa':'estampas'}</p>
       {Object.values(filters).some(Boolean)&&<button className="clear-button" onClick={()=>setFilters(empty)}>Limpar filtros ×</button>}
     </div>
-    {matches.length ? <div className="product-grid" onClick={remember}><CatalogCards products={matches}/></div> : <p>Nenhuma estampa encontrada com esses filtros.</p>}
+    {matches.length ? <div className="product-grid" onClick={remember}><CatalogCards products={matches}/></div> : <p>Ih, mana… dessa vez não rolou. Que tal tentar outro filtro?</p>}
   </>
 }

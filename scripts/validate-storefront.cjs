@@ -64,7 +64,7 @@ check('Freddie keeps the Reserva models',()=>{
 });
 check('Core model selection opens the exact matching option',()=>{
   get('model-filter').value='sweatshirt';get('model-filter').dispatch('change');clickData('product',102);
-  assert.equal(L.family(get('selected-title').textContent),'sweatshirt');assert(get('buy-link').textContent.includes('moletom'));
+  assert.equal(L.family(get('selected-title').textContent),'sweatshirt');assert.equal(get('buy-link').textContent,'Comprar ↗');assert(get('destination-message').textContent.includes('moletom'));
   get('dialog-close').dispatch('click');get('clear-filters').dispatch('click');
 });
 check('Hero selection is independent of a previous piece filter',()=>{

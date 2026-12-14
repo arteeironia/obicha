@@ -192,13 +192,13 @@ export default function Quiz({catalog}:{catalog:Record<number,Design>}) {
   </dialog>
 
   if(!flow) return <main className="wrap quiz-new q-entry">
-    <div className="q-intro"><p className="kicker">★ Quiz da estampa</p><h1 ref={heading} tabIndex={-1}>Pra quem é a camiseta?</h1>
+    <div className="q-intro"><p className="kicker">★ Quiz da estampa</p><h1 ref={heading} tabIndex={-1}>Qual é a sua, Yag?</h1>
       <p>Cinco perguntas, um perfil e uma camiseta com a cara de quem vai vestir.</p></div>
     <div className="q-paths">
       <button onClick={()=>start('pessoal')}><Scene id={210} position={1}/><span><strong>É pra mim</strong><small>Quero descobrir qual é a minha.</small></span></button>
-      <button onClick={()=>start('presente')}><Scene id={191} position={9}/><span><strong>É pra presente</strong><small>Quero acertar na peça e no bilhete.</small></span></button>
+      <button onClick={()=>start('presente')}><Scene id={191} position={9}/><span><strong>Mima seu boy</strong><small>Quero acertar na peça e no bilhete.</small></span></button>
     </div>
-    <div className="q-end"><a className="text-link" href="/#vitrine">Voltar à vitrine</a></div>
+    <div className="q-end"><a className="text-link" href="/#vitrine">Bora ver mais</a></div>
   </main>
 
   if(step===5 && winner && variant) return <main className="wrap quiz-new q-result">
@@ -213,12 +213,12 @@ export default function Quiz({catalog}:{catalog:Record<number,Design>}) {
         <div className="q-model"><label>Modelo <select value={effectiveModel} onChange={e=>{setModel(e.target.value);setOffset(0)}}>
           {modelOptions.map(type=><option key={type}>{type}</option>)}
         </select></label><a className="text-link" href={productURL(winner,variant)+'#medidas'}>Tabela de tamanhos</a></div>
-        <div className="q-pair"><a className="button navy" href={productURL(winner,variant)}>Ver a peça</a><button className="button outline" onClick={openCard}>{gift?'Criar bilhete':'Ver meu cartão'}</button></div>
+        <div className="q-pair"><a className="button navy" href={productURL(winner,variant)}>Dá um close!</a><button className="button outline" onClick={openCard}>{gift?'Criar bilhete':'Ver meu cartão'}</button></div>
         {ranked.length>1 && <button className="text-link q-another" onClick={()=>setOffset((offset+1)%ranked.length)}>Outra estampa nesse estilo</button>}
       </div>
     </div>
     {alternatives.length>0 && <section className="q-also"><h2>Mais de {theme[0]}</h2><div className="product-grid"><CatalogCards products={alternatives}/></div></section>}
-    <div className="q-end"><a className="text-link" href="/produtos">Ver o catálogo</a><button className="text-link" onClick={()=>start(null)}>Fazer o quiz de novo</button></div>
+    <div className="q-end"><a className="text-link" href="/produtos">Bora ver mais</a><button className="text-link" onClick={()=>start(null)}>Fazer o quiz de novo</button></div>
     {card}
   </main>
 

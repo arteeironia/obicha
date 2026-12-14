@@ -71,14 +71,14 @@ export default function HomeLayout({products,content,commercial=[],featured,spot
 </div>
 <div className="empty-state" id="empty-state" hidden>
 <span aria-hidden="true">✦</span>
-<h3 >Esse encontro ainda não rolou.</h3>
-<p >Tente outra estampa ou remova um dos filtros.</p>
+<h3 >Ih, mana… dessa vez não rolou.</h3>
+<p >Que tal tentar outro filtro?</p>
 <button className="button navy" id="empty-clear">Ver todas as estampas</button>
 </div>
       <div className="load-more-wrap">
 <button className="button navy" id="load-more">Ver mais estampas ↓</button>
 </div>
-      <div className="show-catalog"><a className="button navy" id="catalog-all" href="/produtos">Ver catálogo completo</a><a className="text-link" href="/quiz">Qual camiseta é a sua cara? Faça o quiz</a></div>
+      <div className="show-catalog"><a className="button navy" id="catalog-all" href="/produtos">Ver catálogo completo</a><a className="text-link" href="/quiz">Qual é a sua, Yag? Faça o quiz</a></div>
       <p className="catalog-note" id="catalog-note">Catálogo Ô bicha!. Confira o preço final e a disponibilidade na Reserva Ink.</p>
     </section>
     <CommercialCollections collections={commercial}/>
@@ -138,7 +138,7 @@ export default function HomeLayout({products,content,commercial=[],featured,spot
     <section className="quiz-strip wrap" id="quiz" aria-labelledby="quiz-title">
 <div >
 <p className="eyebrow">NÃO SABE POR ONDE COMEÇAR?</p>
-<h2 id="quiz-title">Qual estampa <em >tem a sua cara?</em>
+<h2 id="quiz-title">Qual é a sua, <em>Yag?</em>
 </h2>
 <p >Cinco perguntas para escolher uma camiseta pra você ou pra presente.</p>
 </div>
@@ -270,7 +270,7 @@ export default function HomeLayout({products,content,commercial=[],featured,spot
 <p className="eyebrow">SUA ESTAMPA, SEU MODELO</p>
 <h2 id="dialog-title">
 </h2>
-<div className="product-share"><button type="button" id="product-share" className="button outline">Compartilhar estampa ↗</button><button type="button" id="product-copy" className="button outline">Copiar link</button><a id="product-page-link" className="text-link">Abrir página da estampa</a><p id="product-share-status" role="status" aria-live="polite"></p><input id="product-share-url" aria-label="Link direto desta estampa" readOnly hidden /></div>
+<div className="product-share"><button type="button" id="product-share" className="button outline">Manda pras manas ↗</button><button type="button" id="product-copy" className="button outline">Copiar link</button><a id="product-page-link" className="text-link">Abrir página da estampa</a><p id="product-share-status" role="status" aria-live="polite"></p><input id="product-share-url" aria-label="Link direto desta estampa" readOnly hidden /></div>
 <p className="dialog-label">Escolha sua peça</p>
 <div className="variant-options" id="variant-options" role="group" aria-label="Modelos desta estampa">
 </div>
@@ -281,7 +281,7 @@ export default function HomeLayout({products,content,commercial=[],featured,spot
 </p>
 </div>
 <details className="size-guide" id="size-guide">
-<summary id="size-guide-title">Medidas deste modelo</summary>
+<summary id="size-guide-title">📏 Eu uso G, mas vamos dizer que eu uso P<small>Consultar tabela de medidas</small></summary>
 <div id="size-guide-content">
 </div>
 </details>

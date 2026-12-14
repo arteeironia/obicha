@@ -47,14 +47,14 @@ export default function ProductPurchase({name, image, variants, initialModel, ch
           <span>Até 6x sem juros no cartão</span>
         </div>
         <details id="medidas" open={openSizes} onToggle={e=>setOpenSizes(e.currentTarget.open)} key={variant.link} className="size-guide">
-          <summary>Ver medidas</summary>
+          <summary>📏 Eu uso G, mas vamos dizer que eu uso P<small>Consultar tabela de medidas</small></summary>
           {tables?.map(table => <figure key={table.image}>
             <figcaption>{table.label}</figcaption>
             <ZoomableProductImage src={table.image} alt={`Tabela de medidas · ${variant.type} · ${table.label}`} square={false} />
           </figure>)}
           <a href={variant.link} target="_blank" rel="noopener noreferrer">Conferir a tabela na Reserva Ink ↗</a>
         </details>
-        <a href={variant.link} target="_blank" rel="noopener noreferrer" className="btn-loja">Comprar na Reserva Ink ↗</a>
+        <a href={variant.link} target="_blank" rel="noopener noreferrer" className="btn-loja">Comprar ↗</a>
         <p>Tamanho, cor e frete são definidos na Reserva Ink.</p>
         {children}
       </div>

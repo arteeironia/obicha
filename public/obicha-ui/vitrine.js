@@ -82,7 +82,7 @@ window.mountObichaVitrine = function(data) {
         ? '/produtos/'+encodeURIComponent(p.slug)+(filters.model==='all'?'':'?model='+encodeURIComponent(vs[0].type))
         : '/?product='+p.id;
       const destination = '';
-      const action = 'Ver a peça';
+      const action = 'Dá um close!';
       const price = minimum === null ? 'Preço na Reserva Ink' : (vs.length > 1 ? 'A partir de ' : '')+L.formatPrice(minimum);
       const other=onPerson?displayImage(vs[0]?.image||p.image):p.scene;
       const arrows=other?'<button type="button" class="look-arrow" aria-label="Imagem anterior">‹</button><button type="button" class="look-arrow" aria-label="Próxima imagem">›</button>':'';
@@ -120,7 +120,6 @@ window.mountObichaVitrine = function(data) {
     const charts=activeStore==='reserva'?sizeGuides[activeType]:null;
     $('size-guide').hidden=['ecobag','bottoms','mug'].includes(L.family(activeType));
     $('size-guide').open=false;
-    $('size-guide-title').textContent=`Medidas deste modelo · ${storeName(activeStore)}`;
     $('size-guide-content').innerHTML=charts?`<p>Compare com uma peça que já veste bem em você, medida deitada. Confira a tolerância e os avisos de modelagem em cada tabela.</p><p class="size-model-name">${escape(activeType)} · Tabelas da Reserva Ink</p>${activeType==='Camiseta Algodão Peruano'?'<p class="size-warning">A tabela traz um aviso específico para as cores verde musgo e oliva. Leia antes de escolher seu tamanho.</p>':''}${charts.tables.map(t=>`<figure><figcaption>${escape(t.label)}</figcaption><a href="${escape(t.image)}" target="_blank" rel="noopener" aria-label="Ampliar tabela de medidas ${escape(t.label)}"><img src="${escape(t.image)}" alt="Tabela de medidas ${escape(t.label)} para ${escape(activeType)} da Reserva Ink" loading="lazy"></a><a class="size-zoom" href="${escape(t.image)}" target="_blank" rel="noopener">Ampliar tabela ↗</a></figure>`).join('')}<p class="size-source">Referência consultada em 09/10/2026. <a href="${escape(variant.link)}" target="_blank" rel="noopener noreferrer">Confirmar as medidas deste produto na Reserva Ink ↗</a>. Confira a tabela vigente na página da peça antes de comprar.</p>`:`<p>As medidas desta peça são as da ${storeName(activeStore)}. Consulte os cortes e a tabela na página do produto escolhido.</p><a class="text-link" href="${escape(variant.link)}" target="_blank" rel="noopener noreferrer">Ver este modelo na ${storeName(activeStore)} ↗</a>`;
     const reviewPanel=$('product-reviews');
     const productSlugs=activeProduct.variants.filter(v=>L.supplier(v.link)==='reserva').map(v=>new URL(v.link).pathname.split('/product/')[1]);
@@ -131,7 +130,7 @@ window.mountObichaVitrine = function(data) {
     $('selected-price').textContent = price===null?'Consulte o preço na loja':L.formatPrice(price);
     $('destination-message').textContent = `Você vai abrir ${$('selected-title').textContent.toLowerCase()} desta estampa na ${storeName(activeStore)}.`;
     $('buy-link').href = variant.link;
-    $('buy-link').textContent = `Ver ${$('selected-title').textContent.toLowerCase()} na ${storeName(activeStore)} ↗`;
+    $('buy-link').textContent = 'Comprar ↗';
   }
   function openProduct(id) {
     activeProduct=products.find(p=>p.id===Number(id)||p.aliases?.includes(Number(id)));
