@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react'
 import {gostos,perfis,pessoal,presente} from '@/lib/storefront/quiz-editorial'
-import {displayImage} from '@/lib/storefront/scenes'
+import {displayImage,sceneUrl} from '@/lib/storefront/scenes'
 import type {Design, Variant} from '@/lib/storefront/catalog'
 import {CatalogCards} from '@/components/storefront/CatalogCards'
 import './quiz.css'
@@ -26,7 +26,7 @@ function productURL(product: Design, variant: Variant) {
 }
 
 function Scene({id,position=24,alt=''}:{id:number;position?:number;alt?:string}){
-  return <img src={'/obicha-ui/looks/'+id+'.webp'} alt={alt} width={420} height={490} style={{objectPosition:'50% '+position+'%'}} />
+  return <img src={sceneUrl(id)} alt={alt} width={420} height={490} style={{objectPosition:'50% '+position+'%'}} />
 }
 
 export default function Quiz({catalog}:{catalog:Record<number,Design>}) {

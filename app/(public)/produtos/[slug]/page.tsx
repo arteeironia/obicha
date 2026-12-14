@@ -159,8 +159,8 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '1.5rem' }}>
               {relatedProducts.map(p => (
                 <Link key={p.id} href={`/produtos/${p.slug}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
-                  {p.image
-                    ? <img src={p.image} alt={p.name} style={{ width: '100%', aspectRatio: 1, objectFit: 'cover', display: 'block' }} />
+                  {(p.scene || p.image)
+                    ? <img src={p.scene || p.image} alt={p.name} style={{ width: '100%', aspectRatio: 1, objectFit: 'cover', display: 'block' }} />
                     : <div style={{ width: '100%', aspectRatio: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,.05)', fontSize: '2rem', opacity: .3 }}>👕</div>
                   }
                   <div style={{ padding: '.9rem' }}>

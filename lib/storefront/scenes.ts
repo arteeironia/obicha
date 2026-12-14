@@ -29,10 +29,19 @@ export function sceneId(link: string) {
   return handle ? scenes[handle] : undefined
 }
 
+const revisions: Record<number,string> = {
+  44:'b03e88', 157:'f540ad', 160:'565204', 163:'53664a', 227:'2da914',
+}
+
+export function sceneUrl(id: number) {
+  const revision = revisions[id]
+  return '/obicha-ui/looks/' + id + '.webp' + (revision ? '?v=' + revision : '')
+}
+
 export function scenePath(variants: Pick<Design, 'variants'>['variants']) {
   for (const variant of variants) {
     const id = sceneId(variant.link)
-    if (id) return '/obicha-ui/looks/' + id + '.webp'
+    if (id) return sceneUrl(id)
   }
 }
 
