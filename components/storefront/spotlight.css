@@ -112,3 +112,5 @@
 .obicha-theme .look-palette button[aria-pressed=true] span{outline:2px solid #14283f;outline-offset:3px}
 .obicha-theme .product-grid .look-frame .product-image:not(.in-use) img{object-fit:contain}
 @media(max-width:600px){.obicha-theme .product-card .look-arrow{top:auto;bottom:5px;transform:none;width:34px;height:34px}}
+.obicha-theme .look-frame:is([aria-busy=true],[data-failed])::after{content:'Carregando…';position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#fffaf0;color:#14283f;padding:5px 9px;border-radius:8px;font-size:12px;pointer-events:none}
+.obicha-theme .look-frame[data-failed]::after{content:'Foto indisponível'}

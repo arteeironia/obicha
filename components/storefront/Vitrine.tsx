@@ -22,7 +22,7 @@ export default function Vitrine({spotlight,time,editable,choices,collections,pro
  },[banner.products]);
  const root=useRef<HTMLDivElement>(null);const [error,setError]=useState('');
  useEffect(()=>{let cancelled=false,dispose:(()=>void)|undefined;
- (async()=>{await loadScript('/obicha-ui/logic.js');await loadScript('/obicha-ui/sizes.js');await loadScript('/obicha-ui/campaigns.js?v=dez26');await loadScript('/obicha-ui/vitrine.js?v=galeria1');if(cancelled)return;(window as any).ObichaShare=shareProduct;
+ (async()=>{await loadScript('/obicha-ui/logic.js');await loadScript('/obicha-ui/sizes.js');await loadScript('/obicha-ui/campaigns.js?v=dez26');await loadScript('/obicha-ui/vitrine.js?v=galeria2');if(cancelled)return;(window as any).ObichaShare=shareProduct;
  for(const a of root.current?.querySelectorAll<HTMLAnchorElement>('a[href]')||[]){for(const [key,url] of Object.entries(socialDefaults))if(a.href===url)a.href=socialUrl(config,key)}
  const latest=posts[0];if(latest&&root.current){const block=root.current.querySelector('.blog-feature');if(block){block.querySelector('h3')!.textContent=latest.title;block.querySelector('.article-date')!.textContent=new Date(latest.created_at).toLocaleDateString('pt-BR');const a=block.querySelector<HTMLAnchorElement>('a.button')!;a.href='/blog/'+encodeURIComponent(latest.slug);a.removeAttribute('target');}}
  dispose=window.mountObichaVitrine({collections,products,content,reviews,spotlight:showSpotlight?currentOrder.current:undefined});})().catch(()=>{if(!cancelled)setError('A vitrine não carregou. Recarregue a página para escolher seu modelo.');});

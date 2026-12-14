@@ -15,7 +15,7 @@ export function CatalogCards({products}: {products: Design[]}) {
     const action = 'Ver a peça'
 
     return <article className="product-card" key={product.id}>
-      <div className="look-frame" data-name={product.name} data-other={product.scene?displayImage(product.variants[0]?.image||product.image):undefined}>
+      <div className="look-frame" data-name={product.name} data-link={product.variants[0]?.link} data-other={product.scene?displayImage(product.variants[0]?.image||product.image):undefined}>
       <a href={href} {...external} className={'product-image'+(product.scene?' in-use':'')} aria-label={`${action}: ${product.name}`}>
         <img src={product.scene || displayImage(product.image)} alt={product.name} width={600} height={600} loading="lazy" />
       </a>
