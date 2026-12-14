@@ -30,7 +30,6 @@ export default function ColorGallery({link,scene,garment,name}:{link:string;scen
         onError={()=>{if(colors.length){setColors([]);setIndex(offset)}}}/>
       {slides.length>1&&[-1,1].map(step=><button key={step} className="look-arrow" type="button" aria-label={step<0?'Imagem anterior':'Próxima imagem'} onClick={()=>move(step)}>{step<0?'‹':'›'}</button>)}
     </div>
-    <figcaption aria-live="polite">{current.name} · {index+1} de {slides.length}</figcaption>
     {colors.length>0&&<div className="look-palette">
       {colors.map((c,i)=><button key={c.name} type="button" title={c.name} aria-label={'Ver cor '+c.name} aria-pressed={index===i+offset} onClick={()=>setIndex(i+offset)}><span style={{backgroundColor:c.hex}}/></button>)}
     </div>}
