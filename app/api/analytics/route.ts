@@ -166,11 +166,7 @@ export async function GET(request: NextRequest) {
       WHEN src IN ('claude','claude.ai') OR host = 'claude.ai' THEN 'Claude'
       ELSE NULL END AS source
     FROM (SELECT *, lower(COALESCE(meta->>'utm_source','')) AS src,
-      lower(regexp_replace(regexp_replace(COALESCE(referrer,''),'^https?://(www[.])?',''),'[/?#:].*, totals: totals[0], dailyViews, topSuppliers, topCollections, topCampaigns,
-    trackingSince: since[0]?.since ?? null,
-  })
-}
-,'')) AS host
+      lower(regexp_replace(regexp_replace(COALESCE(referrer,''),'^https?://(www[.])?',''),'[/?#:].*$','')) AS host
       FROM analytics_events WHERE ${IS_PV} AND created_at >= NOW() - (${days} || ' days')::interval) events
     ) classified WHERE source IS NOT NULL GROUP BY source ORDER BY visits DESC`;
 
