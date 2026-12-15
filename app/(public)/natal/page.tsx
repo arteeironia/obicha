@@ -1,3 +1,4 @@
+import {sceneUrl} from '@/lib/storefront/scenes'
 import pecas from './pecas.json'
 import './natal.css'
 
@@ -22,7 +23,7 @@ export default function Natal(){
    <p>Oito estampas escolhidas a dedo pra resolver seu Natal. E se sobrar uma pra você, a gente guarda segredo.</p>
    <a className="button red" href="#namorado">Ver curadoria ↓</a>
    {active&&<a className="text-link" href="#desconto">Até R$ 70 OFF ↓</a>}</div>
-   <nav className="n-photos" aria-label="Pra quem é o presente?">{groups.map(g=><a key={g.id} href={'#'+g.id}><img src={'/obicha-ui/looks/'+g.items[0].id+'.webp'} alt=""/><span>{g.name} ↓</span></a>)}</nav>
+   <nav className="n-photos" aria-label="Pra quem é o presente?">{groups.map(g=><a key={g.id} href={'#'+g.id}><img src={sceneUrl(g.items[0].id)} alt=""/><span>{g.name} ↓</span></a>)}</nav>
   </section>
   <section id="desconto" className="n-band"><div className="wrap">
    {active?<><div><p className="eyebrow">★ NATAL Ô BICHA! · ATÉ 23/12/2026</p><h2>Desconto progressivo</h2>
@@ -34,7 +35,7 @@ export default function Natal(){
     <header><p className="eyebrow">✦ Curadoria 0{i+1}</p><h2>{g.name}</h2><p>{g.intro}</p></header>
     {g.items.map(p=><article className="product-card" key={p.id}>
      <div className="look-frame" data-checked="yes" data-other={p.mock} data-name={p.name}>
-      <a className="product-image in-use" href={p.link} target="_blank" rel="noopener noreferrer"><img loading="lazy" src={'/obicha-ui/looks/'+p.id+'.webp'} alt={p.kind+' '+p.name}/></a>
+      <a className="product-image in-use" href={p.link} target="_blank" rel="noopener noreferrer"><img loading="lazy" src={sceneUrl(p.id)} alt={p.kind+' '+p.name}/></a>
       <button className="look-arrow" aria-label={'Imagem anterior de '+p.name}>‹</button><button className="look-arrow" aria-label={'Próxima imagem de '+p.name}>›</button>
      </div>
      <div className="product-info"><h3>{p.kind} {p.name}</h3><p>{p.pitch}</p>

@@ -116,3 +116,4 @@
 .obicha-theme .look-frame[data-failed]::after{content:'Foto indisponível'}
 .obicha-theme .size-guide summary{font-size:14px;line-height:1.4;white-space:normal;text-transform:none}
 .obicha-theme .size-guide summary small{display:block;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.obicha-theme img[src*="/looks/208.webp"]{object-position:center bottom!important}

@@ -30,7 +30,7 @@ export function sceneId(link: string) {
 }
 
 const revisions: Record<number,string> = {
-  44:'b03e88', 157:'f540ad', 160:'565204', 163:'53664a', 227:'2da914',
+  44:'b03e88', 157:'f540ad', 160:'565204', 163:'53664a', 208:'banho', 227:'2da914',
 }
 
 export function sceneUrl(id: number) {
