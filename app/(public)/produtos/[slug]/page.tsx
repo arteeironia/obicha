@@ -8,17 +8,12 @@ import Reviews from '@/components/reviews/Reviews'
 import ShareProduct from '@/components/ShareProduct'
 import ProductPurchase from '@/components/storefront/ProductPurchase'
 import { safeHtml } from '@/lib/safe-html'
+import { parseCatalogPrice } from '@/lib/storefront/catalog-price'
 
 export const dynamic = 'force-dynamic'
 
 const sql = postgres(process.env.DATABASE_URL!, { ssl: 'require' })
 
-function parsePriceToNumber(price: string): string | null {
-  const match = (price || '').replace(/\./g, '').match(/(\d+),?(\d{0,2})/)
-  if (!match) return null
-  const cents = match[2] ? match[2].padEnd(2, '0') : '00'
-  return `${match[1]}.${cents}`
-}
 
 async function getProduct(slug: string) {
   await ensureCatalog()
@@ -69,7 +64,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
 
   // Do not publish missing prices as zero or infer inventory at the external checkout.
   const offers=variants.flatMap(v=>{
-    const price=parsePriceToNumber(v.price);if(!price||Number(price)<=0)return [];
+    const price=parseCatalogPrice(v.price);if(!price||Number(price)<=0)return [];
     return [{'@type':'Offer',name:v.type,price,priceCurrency:'BRL',url:v.link,seller:{'@type':'Organization',name:'Reserva Ink'}}];
   });
 
@@ -78,7 +73,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
     '@type': 'Product',
     name: product.name,
     image: product.image_url ? [product.image_url] : undefined,
-    description: product.description || `${product.name} — moda LGBT com orgulho, deboche e resistência.`,
+    description: product.description?.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim() || `${product.name} — moda LGBT com orgulho, deboche e resistência.`,
     brand: { '@type': 'Brand', name: 'Ô bicha!' },
     offers: offers.length ? { '@type': 'AggregateOffer', priceCurrency: 'BRL', offerCount: offers.length, lowPrice:Math.min(...offers.map(o=>Number(o.price))), highPrice:Math.max(...offers.map(o=>Number(o.price))), offers } : undefined,
   }
