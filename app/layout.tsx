@@ -23,7 +23,10 @@ export const metadata: Metadata = {
   ],
   verification: {
     google: 'T2BZ-F27C4XoTO5HsJv-CdLrr659zXpiHKHezaJGTxA',
-    other: { 'p:domain_verify': 'aca85f278bad61f2805156433d3eb857' },
+    other: {
+      'p:domain_verify': 'aca85f278bad61f2805156433d3eb857',
+      'business-profile-verification': 'KZfLJ-w1M0CS2J_HGalzZSrfEYuXBxSpT8FqRyXr4GI',
+    },
   },
   openGraph: {
     title: 'Ô bicha! — Camisetas com Orgulho',
