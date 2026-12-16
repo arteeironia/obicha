@@ -49,7 +49,7 @@ function RankTable({ title, items, valueKey, labelKey }: { title: string; items:
 
 export default function AnalyticsPage() {
   const [days, setDays] = useState(30)
-  const [data, setData] = useState<{ topPages: TopItem[]; topProducts: TopItem[]; topReferrers: TopItem[]; totals: Totals; dailyViews: DailyView[]; topSuppliers: TopItem[]; topCollections: TopItem[]; topCampaigns: TopItem[]; trackingSince: string | null } | null>(null)
+  const [data, setData] = useState<{ topPages: TopItem[]; topProducts: TopItem[]; topReferrers: TopItem[]; totals: Totals; dailyViews: DailyView[]; topSuppliers: TopItem[]; topCollections: TopItem[]; topCampaigns: TopItem[]; aiSources?: TopItem[]; trackingSince: string | null } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -119,6 +119,7 @@ export default function AnalyticsPage() {
             <RankTable title="De onde vem o tráfego (sessões)" items={data.topReferrers} valueKey="visits" labelKey="source" />
           </div>
 
+          <div className="grid grid-cols-1 gap-4 mt-4"><RankTable title="Visitas identificadas de inteligência artificial (sessões)" items={data.aiSources || []} valueKey="visits" labelKey="source" /><p className="text-xs opacity-50">Origem reconhecida por UTM ou referência externa. Acessos sem origem identificável não entram neste recorte.</p></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <RankTable title="Cliques por fabricante" items={data.topSuppliers} valueKey="clicks" labelKey="supplier" />
             <RankTable title="Cliques por coleção" items={data.topCollections} valueKey="clicks" labelKey="collection" />

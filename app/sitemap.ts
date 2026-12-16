@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://www.obicha.com.br/blog', changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: 'https://www.obicha.com.br/parcerias', changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: 'https://www.obicha.com.br/projeto-social', changeFrequency: 'monthly' as const, priority: 0.5 },
+    { url: 'https://www.obicha.com.br/presentes-lgbt', changeFrequency: 'weekly' as const, priority: 0.9 },
     // Páginas de descoberta, também ligadas pela navegação.
     { url: 'https://www.obicha.com.br/camisetas-lgbt', changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: 'https://www.obicha.com.br/moda-queer', changeFrequency: 'weekly' as const, priority: 0.9 },

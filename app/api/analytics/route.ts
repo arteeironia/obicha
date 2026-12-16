@@ -157,8 +157,21 @@ export async function GET(request: NextRequest) {
     sql`SELECT MIN(created_at) as since FROM analytics_events WHERE meta->>'vid' IS NOT NULL`,
   ])
 
+  const aiSources = await sql`SELECT source, COUNT(DISTINCT COALESCE(sid, id::text)) as visits FROM (
+    SELECT id, meta->>'sid' AS sid, CASE
+      WHEN src IN ('chatgpt','chatgpt.com','openai') OR host IN ('chatgpt.com','chat.openai.com') THEN 'ChatGPT'
+      WHEN src IN ('gemini','gemini.google.com') OR host IN ('gemini.google.com','bard.google.com') THEN 'Gemini'
+      WHEN src IN ('copilot','copilot.microsoft.com') OR host = 'copilot.microsoft.com' THEN 'Copilot'
+      WHEN src IN ('perplexity','perplexity.ai') OR host = 'perplexity.ai' THEN 'Perplexity'
+      WHEN src IN ('claude','claude.ai') OR host = 'claude.ai' THEN 'Claude'
+      ELSE NULL END AS source
+    FROM (SELECT *, lower(COALESCE(meta->>'utm_source','')) AS src,
+      lower(regexp_replace(regexp_replace(COALESCE(referrer,''),'^https?://(www[.])?',''),'[/?#:].*$','')) AS host
+      FROM analytics_events WHERE ${IS_PV} AND created_at >= NOW() - (${days} || ' days')::interval) events
+    ) classified WHERE source IS NOT NULL GROUP BY source ORDER BY visits DESC`;
+
   return NextResponse.json({
-    topPages, topProducts, topReferrers, totals: totals[0], dailyViews, topSuppliers, topCollections, topCampaigns,
+    aiSources, topPages, topProducts, topReferrers, totals: totals[0], dailyViews, topSuppliers, topCollections, topCampaigns,
     trackingSince: since[0]?.since ?? null,
   })
 }
