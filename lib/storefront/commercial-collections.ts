@@ -19,7 +19,7 @@ export function validateCollection(body: Record<string, unknown>): CollectionInp
     throw new Error('A descrição deve ter até 700 caracteres.')
   if (typeof image_url !== 'string' || image_url.length > 2000)
     throw new Error('Capa inválida.')
-  if (image_url) {
+  if (image_url && image_url !== '/obicha-ui/looks/233.webp') {
     let url: URL | undefined
     try { url = new URL(image_url) } catch {}
     if (!url || url.protocol !== 'https:' || url.hostname !== 'res.cloudinary.com' || url.username || url.password)
