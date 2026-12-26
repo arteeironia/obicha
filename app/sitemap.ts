@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPages = [
     { url: 'https://www.obicha.com.br', changeFrequency: 'weekly' as const, priority: 1 },
+    { url: 'https://www.obicha.com.br/carnaval', changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: 'https://www.obicha.com.br/blog', changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: 'https://www.obicha.com.br/parcerias', changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: 'https://www.obicha.com.br/projeto-social', changeFrequency: 'monthly' as const, priority: 0.5 },

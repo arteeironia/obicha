@@ -7,6 +7,7 @@ export default function HomeLayout({products,content,commercial=[],featured,spot
  const hero=products.find(p=>p.id===content.hero.productId);
  const collections=[...new Set(products.flatMap(p=>p.collections))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  return <>  <main >
+    <a className="carnaval-home-callout" href="/carnaval"><span><strong>Preparado pro Carnaval?</strong> <span>Camisetas pros bloquinhos em breve, com preço lá embaixo!</span></span><span className="carnaval-home-cta">Vem aí!</span></a>
     {spotlight ?? (<section className="hero wrap" id="inicio" aria-labelledby="hero-title">
       <div className="hero-copy">
 <p className="eyebrow">★ DEBOCHE, AMOR E RESISTÊNCIA</p>
