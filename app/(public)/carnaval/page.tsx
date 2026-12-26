@@ -19,9 +19,19 @@ export default function Carnaval() {
           <Link className="text-link" href="/produtos">Enquanto isso, dá um close na loja</Link>
         </div>
       </div>
-      <figure className="carnaval-photo">
-        <img src="/obicha-ui/carnaval-2027.webp" alt="Amigos curtindo o Carnaval de rua com muito orgulho" width={1000} height={1000} fetchPriority="high"/>
-      </figure>
+      <section className="carnaval-preview" aria-label="Prévia das estampas de Carnaval">
+        <div className="carnaval-preview-grid">
+          <figure className="carnaval-photo">
+            <img src="/obicha-ui/carnaval-pave.webp" alt="Camiseta branca Não sou pavê em um broquinho de Carnaval" width={1024} height={1024} fetchPriority="high"/>
+            <figcaption>Não sou pavê.</figcaption>
+          </figure>
+          <figure className="carnaval-photo">
+            <img src="/obicha-ui/carnaval-tequila.webp" alt="Camiseta amarela Te: amo ou quila, com quila marcada" width={1024} height={1024}/>
+            <figcaption>Te: ( ) amo (X) quila.</figcaption>
+          </figure>
+        </div>
+        <p className="carnaval-preview-note">Um gostinho do que vem aí. Em breve na loja!</p>
+      </section>
     </section>
   </main>
 }
