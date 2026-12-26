@@ -1,39 +1,18 @@
-.obicha-theme .carnaval-page{background:var(--cream);color:var(--navy);min-height:60vh}
-.obicha-theme .carnaval-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,76px);padding-block:clamp(36px,6vw,88px)}
+.obicha-theme .carnaval-page{background:var(--cream);color:var(--navy)}
+.obicha-theme .carnaval-hero{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0, 1.07fr);align-items:center;gap:0;width:min(1560px,100%);margin-inline:auto}
+.obicha-theme .carnaval-copy{padding:clamp(28px,5.4vw,90px);padding-right:clamp(20px,3.5vw,60px)}
 .obicha-theme .carnaval-kicker{font-family:var(--display);font-size:16px;letter-spacing:2px;color:var(--red);margin:0 0 16px}
-.obicha-theme .carnaval-copy h1{font:700 clamp(46px,6.2vw,92px)/.99 var(--serif);letter-spacing:-.055em;margin:0;max-width:650px;text-wrap:balance}
+.obicha-theme .carnaval-copy h1{font:700 clamp(46px,6.1vw,92px)/.99 var(--serif);letter-spacing:-.055em;margin:0;max-width:650px;text-wrap:balance}
 .obicha-theme .carnaval-copy h1 em{display:block;color:var(--red);font-style:italic}
 .obicha-theme .carnaval-copy>p:not(.carnaval-kicker){font-size:clamp(17px,1.6vw,21px);line-height:1.6;margin:24px 0 28px;max-width:470px}
 .obicha-theme .carnaval-actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
 .obicha-theme .carnaval-actions .button,.obicha-theme .carnaval-actions .text-link{font-size:14px}
-.obicha-theme .carnaval-poster{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-width:0;min-height:460px;aspect-ratio:1.05;background:#193e85;box-shadow:9px 9px 0 var(--navy);border:3px solid var(--navy);color:#fff3c9;text-align:center;padding:36px 20px}
-.obicha-theme .carnaval-poster-inner{display:flex;flex-direction:column;align-items:center;z-index:1;transform:rotate(-5deg);width:100%;line-height:.91}
-.obicha-theme .carnaval-poster-top{font:400 clamp(15px,1.65vw,25px)/1.1 var(--display);letter-spacing:.11em;margin-bottom:14px}
-.obicha-theme .carnaval-poster-price{font:400 clamp(63px,7.8vw,122px)/.86 var(--display);letter-spacing:-.01em;color:#fff3c9;-webkit-text-stroke:1px var(--navy);text-shadow:4px 4px 0 var(--navy)}
-.obicha-theme .carnaval-poster-price b{display:inline-block;font-weight:400;color:#ffd54f}
-.obicha-theme .carnaval-poster-deboche{display:block;background:#ed5790;color:var(--navy);padding:10px 24px 8px;margin-top:14px;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);font:400 clamp(27px,3.5vw,49px)/.95 var(--display);letter-spacing:.01em}
-.obicha-theme .carnaval-confetti{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.obicha-theme .carnaval-confetti i{position:absolute;display:block;width:16px;height:45px;background:#ffd54f;border:2px solid var(--navy);transform:rotate(32deg);border-radius:2px}
-.obicha-theme .carnaval-confetti i:nth-child(1){top:8%;left:9%;transform:rotate(42deg)}
-.obicha-theme .carnaval-confetti i:nth-child(2){top:13%;right:13%;background:#ed5790;transform:rotate(-38deg)}
-.obicha-theme .carnaval-confetti i:nth-child(3){top:37%;left:4%;background:#83dcd1;transform:rotate(-22deg)}
-.obicha-theme .carnaval-confetti i:nth-child(4){top:38%;right:5%;background:#ffd54f;transform:rotate(47deg)}
-.obicha-theme .carnaval-confetti i:nth-child(5){bottom:13%;left:12%;background:#ed5790;transform:rotate(55deg)}
-.obicha-theme .carnaval-confetti i:nth-child(6){bottom:7%;right:9%;background:#83dcd1;transform:rotate(-57deg)}
-.obicha-theme .carnaval-confetti i:nth-child(n+7){width:20px;height:20px;border-radius:50%}
-.obicha-theme .carnaval-confetti i:nth-child(7){top:5%;left:42%;background:#83dcd1}
-.obicha-theme .carnaval-confetti i:nth-child(8){top:24%;left:20%;background:#ed5790}
-.obicha-theme .carnaval-confetti i:nth-child(9){top:25%;right:22%}
-.obicha-theme .carnaval-confetti i:nth-child(10){bottom:24%;right:19%;background:#ed5790}
-.obicha-theme .carnaval-confetti i:nth-child(11){bottom:5%;left:36%;background:#ffd54f}
-.obicha-theme .carnaval-confetti i:nth-child(12){bottom:35%;left:7%;background:#ffd54f}
-.obicha-theme .carnaval-ribbon{background:var(--navy);color:#fff3c9;display:flex;align-items:center;justify-content:center;gap:clamp(7px,4vw,52px);padding:15px 12px;font:400 clamp(16px,2.1vw,27px)/1 var(--display);letter-spacing:1.5px}
-.obicha-theme .carnaval-ribbon span{color:#ffd54f}
-.obicha-theme .carnaval-home-callout{display:flex;align-items:center;justify-content:center;gap:22px;padding:13px 24px;background:#193e85;color:#fff3c9;text-align:center;font-size:14px;line-height:1.5}
+.obicha-theme .carnaval-photo{margin:0;min-width:0;align-self:stretch;min-height:520px;display:flex;overflow:hidden;background:var(--paper)}
+.obicha-theme .carnaval-photo img{display:block;width:100%;height:100%;min-height:520px;object-fit:cover;object-position:center 50%;aspect-ratio:1}
+.obicha-theme .carnaval-home-callout{display:flex;align-items:center;justify-content:center;gap:22px;padding:13px 24px;background:var(--navy);color:#fff3c9;text-align:center;font-size:14px;line-height:1.5}
 .obicha-theme .carnaval-home-callout strong{color:#ffd54f;font-size:16px;margin-right:5px}
 .obicha-theme .carnaval-home-cta{border-bottom:1px solid #fff3c9;font-weight:700;white-space:nowrap}
 .obicha-theme .carnaval-home-callout:hover .carnaval-home-cta{text-decoration:underline}
 .obicha-theme .header a[href="/carnaval"]{color:var(--red);font-weight:800}
-@media(max-width:900px){.obicha-theme .carnaval-poster{min-height:360px}.obicha-theme .carnaval-poster-price{font-size:clamp(68px,9vw,105px)}}
-@media(max-width:740px){.obicha-theme .carnaval-hero{grid-template-columns:1fr;gap:30px;padding-block:32px 42px}.obicha-theme .carnaval-copy h1{font-size:clamp(44px,11vw,74px)}.obicha-theme .carnaval-copy>p:not(.carnaval-kicker){margin:16px 0 22px}.obicha-theme .carnaval-poster{max-width:510px;width:100%;margin:auto;min-height:0;aspect-ratio:1;padding:22px 15px;box-shadow:5px 5px 0 var(--navy)}.obicha-theme .carnaval-poster-price{font-size:clamp(65px,17vw,107px)}.obicha-theme .carnaval-poster-deboche{font-size:clamp(27px,8vw,44px)}.obicha-theme .carnaval-home-callout{gap:10px;padding:10px 18px;font-size:13px}.obicha-theme .carnaval-home-callout strong{display:block;margin:0;font-size:15px}.obicha-theme .carnaval-ribbon{letter-spacing:.5px;gap:8px}}
-@media(max-width:360px){.obicha-theme .carnaval-ribbon{font-size:14px;gap:5px}.obicha-theme .carnaval-poster-price{font-size:60px}}
+@media(max-width:900px){.obicha-theme .carnaval-photo,.obicha-theme .carnaval-photo img{min-height:440px}}
+@media(max-width:740px){.obicha-theme .carnaval-hero{grid-template-columns:1fr;width:100%}.obicha-theme .carnaval-copy{padding:36px 22px 30px}.obicha-theme .carnaval-copy h1{font-size:clamp(44px,11vw,74px)}.obicha-theme .carnaval-copy>p:not(.carnaval-kicker){margin:16px 0 22px}.obicha-theme .carnaval-photo,.obicha-theme .carnaval-photo img{min-height:0;width:100%;height:auto;aspect-ratio:1}.obicha-theme .carnaval-home-callout{gap:10px;padding:10px 18px;font-size:13px}.obicha-theme .carnaval-home-callout strong{display:block;margin:0;font-size:15px}}

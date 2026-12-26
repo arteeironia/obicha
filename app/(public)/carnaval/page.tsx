@@ -19,15 +19,9 @@ export default function Carnaval() {
           <Link className="text-link" href="/produtos">Enquanto isso, dá um close na loja</Link>
         </div>
       </div>
-      <div className="carnaval-poster" aria-label="O preço vai descer. O deboche vai subir.">
-        <div className="carnaval-confetti" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i}/>)}</div>
-        <div className="carnaval-poster-inner" aria-hidden="true">
-          <span className="carnaval-poster-top">Ô BICHA! APRESENTA</span>
-          <span className="carnaval-poster-price">O PREÇO<br/>VAI<br/><b>DESCER.</b></span>
-          <span className="carnaval-poster-deboche">O DEBOCHE<br/>VAI SUBIR. ✦</span>
-        </div>
-      </div>
+      <figure className="carnaval-photo">
+        <img src="/obicha-ui/carnaval-2027.webp" alt="Amigos curtindo o Carnaval de rua com muito orgulho" width={1000} height={1000} fetchPriority="high"/>
+      </figure>
     </section>
-    <div className="carnaval-ribbon" aria-hidden="true">DEBOCHE <span>✦</span> GLITTER <span>✦</span> ORGULHO <span>✦</span> FOLIA</div>
   </main>
 }
