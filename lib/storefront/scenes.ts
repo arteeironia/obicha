@@ -8,6 +8,7 @@ const editorialCollections: [string,number[]][] = [
   ['Sereios',[207,208,209,210,211,212,213,214,215]],
   ['Divas do Universo',[101,102,103,111,112,216,217,218,219]],
   ['País das Maravilhas',[220,221,222,223,224,225,226,227,228]],
+  ['Quem Me Guarda',[229,230,231,232,233,234,235,236,237,238,239,240,241,242]],
 ]
 
 function handleFor(link: string) {
