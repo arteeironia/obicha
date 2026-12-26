@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Carnaval 2027 | Ô bicha!',
-  description: 'Preparado pro Carnaval? A Ô bicha! já está preparando camisetas pros bloquinhos. Em breve, muito deboche e preço lá embaixo!',
+  description: 'Preparado pro Carnaval? A Ô bicha! já está preparando camisetas pros broquinhos. Em breve, muito deboche e preço lá embaixo!',
   alternates: { canonical: '/carnaval' },
 }
 
@@ -13,7 +13,7 @@ export default function Carnaval() {
       <div className="carnaval-copy">
         <p className="carnaval-kicker">CARNAVAL 2027 · EM BREVE</p>
         <h1 id="carnaval-title">Preparado pro <em>Carnaval?</em></h1>
-        <p>A gente já tá preparando as camisetas pros bloquinhos. Em breve, muito deboche, orgulho e preço lá embaixo!</p>
+        <p>A gente já tá preparando as camisetas pros broquinhos. Em breve, muito deboche, orgulho e preço lá embaixo!</p>
         <div className="carnaval-actions">
           <a className="button red" href="https://www.instagram.com/obicha_camisetas/" target="_blank" rel="noopener noreferrer">Acompanhar as novidades</a>
           <Link className="text-link" href="/produtos">Enquanto isso, dá um close na loja</Link>
