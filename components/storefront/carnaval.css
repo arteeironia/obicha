@@ -2,7 +2,7 @@
 .obicha-theme .carnaval-hero{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);align-items:center;gap:clamp(24px,4vw,68px);width:min(1440px,calc(100% - 80px));margin-inline:auto;padding-block:clamp(36px,5vw,76px)}
 .obicha-theme .carnaval-copy{padding:0}
 .obicha-theme .carnaval-kicker{font-family:var(--display);font-size:16px;letter-spacing:2px;color:var(--red);margin:0 0 16px}
-.obicha-theme .carnaval-copy h1{font:700 clamp(46px,5.6vw,83px)/.99 var(--serif);letter-spacing:-.055em;margin:0;max-width:650px;text-wrap:balance}
+.obicha-theme .carnaval-copy h1{font:700 clamp(42px,4.7vw,72px)/.99 var(--serif);letter-spacing:-.055em;margin:0;max-width:650px;text-wrap:balance}
 .obicha-theme .carnaval-copy h1 em{display:block;color:var(--red);font-style:italic}
 .obicha-theme .carnaval-copy>p:not(.carnaval-kicker){font-size:clamp(17px,1.6vw,21px);line-height:1.6;margin:24px 0 28px;max-width:470px}
 .obicha-theme .carnaval-actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
