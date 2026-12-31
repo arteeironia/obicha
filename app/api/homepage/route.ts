@@ -8,6 +8,6 @@ export const dynamic='force-dynamic'
 export async function GET(request:NextRequest) {
  const preview=request.nextUrl.searchParams.get('preview')==='1';
  if(preview&&!await isAdmin(request))return NextResponse.json({error:'Prévia disponível apenas no admin.'},{status:401,headers:{'Cache-Control':'private, no-store'}});
- const products=buildCatalog(await getProductsWithCollections() as SourceProduct[]);const {state}=await readHome(products);
+ const products=buildCatalog(await getProductsWithCollections(false) as SourceProduct[]);const {state}=await readHome(products);
  return NextResponse.json(resolveContent(preview?state.draft:state.published,products,preview),{headers:{'Cache-Control':'private, no-store'}});
 }

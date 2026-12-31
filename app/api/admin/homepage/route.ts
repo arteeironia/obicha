@@ -7,7 +7,7 @@ import {validateContent} from '@/lib/storefront/cms'
 import {readHome,writeHome} from '@/lib/homepage-store'
 export const dynamic='force-dynamic'
 function reply(data:unknown,status=200){return NextResponse.json(data,{status,headers:{'Cache-Control':'private, no-store'}})}
-async function catalog(){return buildCatalog(await getProductsWithCollections() as SourceProduct[])}
+async function catalog(){return buildCatalog(await getProductsWithCollections(false) as SourceProduct[])}
 export async function GET(request:NextRequest) {
  if(!await isAdmin(request))return reply({error:'Entre no admin para continuar.'},401);
  try{const products=await catalog();const {state}=await readHome(products);return reply({...state,draft:{...resolveContent(state.draft,products),banners:state.draft.banners}})}catch{return reply({error:'Não foi possível carregar a vitrine.'},500)}

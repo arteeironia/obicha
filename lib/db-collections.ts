@@ -1,3 +1,5 @@
+import {after} from 'next/server'
+import {publicSnapshot} from './storefront/public-snapshot'
 import {refreshReservaCatalog} from './storefront/sync-reserva'
 import {buildCatalog} from './storefront/catalog'
 import {ensureCatalog} from './storefront/migrate-catalog'
@@ -34,8 +36,31 @@ export async function getProductsByCollection(slug: string) {
   return rows.flatMap(p=>{const design=buildCatalog([p as any])[0];if(!design)return [];const chosen=design.variants.find(v=>v.link===p.link)||design.variants[0];return [{...p,link:chosen.link,price:chosen.price,manual_variants:design.variants.map(v=>({...v,image_url:v.image}))}]})
 }
 
-export async function getProductsWithCollections(refresh=true) {
-  if(refresh)await refreshReservaCatalog();else await ensureCatalog()
+// The database claim in refreshReservaCatalog still enforces the hourly interval
+// across instances. Avoid asking PostgreSQL for a claim on every page view.
+let nextCheck = 0
+export function scheduleReservaSync() {
+  if (Date.now() < nextCheck) return
+  after(async () => {
+    if (Date.now() < nextCheck) return
+    nextCheck = Date.now() + 60_000
+    try {
+      const result = await refreshReservaCatalog()
+      if ('failed' in result) console.error('Sincronização automática da Reserva falhou')
+    } catch (error) { console.error('Falha ao iniciar sincronização da Reserva', error) }
+  })
+}
+
+const publicProducts = publicSnapshot(readProducts, rows => rows.length > 0)
+
+export async function getProductsWithCollections(usePublicCache=true) {
+  if (!usePublicCache) return readProducts()
+  scheduleReservaSync()
+  return publicProducts()
+}
+
+async function readProducts() {
+  await ensureCatalog()
   const products = await sql`SELECT * FROM products ORDER BY created_at DESC`
   const relations = await sql`
     SELECT pc.product_id, c.id, c.name, c.slug
